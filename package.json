@@ -41,16 +41,15 @@
   },
   "homepage": "https://github.com/krautzource/aria-tree-walker#readme",
   "devDependencies": {
-    "@krautzource/sre-to-tree": "^2.0.2",
-    "jsdom": "^18.0.1",
-    "mathjax-full": "^3.2.0",
     "polka": "0.5.2",
-    "puppeteer": "24.40.0",
-    "rollup": "4.60.2",
-    "@rollup/plugin-terser": "1.0.0",
+    "puppeteer": "25.19.0",
+    "rollup": "4.69.2",
+    "@rollup/plugin-terser": "1.0.2",
     "sirv": "3.0.2",
-    "speech-rule-engine": "^4.0.0-beta.2",
-    "commit-and-tag-version": "12.7.1",
-    "typescript": "5.9.3"
+    "commit-and-tag-version": "13.5.0",
+    "typescript": "7.0.2"
+  },
+  "allowScripts": {
+    "puppeteer@25.19.0": true
   }
 }
