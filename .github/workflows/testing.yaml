@@ -18,6 +18,6 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Install chrome for puppetteer
-        run: npx puppeteer install chrome
+        run: npx puppeteer browsers install chrome
       - name: Run tests
         run: npm test
