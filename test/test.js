@@ -180,6 +180,22 @@ await test('In tree, navigating with clicking: reaching root in reverse clears d
   t.assert.ok(isNotReversed);
 });
 
+await test('In tree, navigating with clicking: abstract descendant that is not dom descendant ', async (t) => {
+  // NOTE: we're on the root (after preceding test)
+  // move to treeitem 1 by clicking treeitem 3
+  await page.click('[data-owns-id="treeitem3"]');
+  let activedescendantId = await page.evaluate(() => {
+    return document.activeElement.getAttribute('data-owns-id');
+  });
+  t.assert.equal(activedescendantId, 'treeitem1');
+  // move to treeitem 3 by clicking it again
+  await page.click('[data-owns-id="treeitem3"]');
+  activedescendantId = await page.evaluate(() => {
+    return document.activeElement.getAttribute('data-owns-id');
+  });
+  t.assert.equal(activedescendantId, 'treeitem3');
+});
+
 // deep links
 await page.goto('http://localhost:8080/test/');
 await test('link target in tree: activation on visit', async (t) => {
