@@ -252,6 +252,20 @@ await test('link target in tree: navigation after activation of target', async (
   t.assert.equal(activedescendantId, 'treeitem3');
 });
 
+await test('link target in tree: activation when descendant is visible', async (t) => {
+  let [classname, role, tabindex, arialabel] = await page.evaluate(() => {
+    const id = 'midId'; // from html
+    document.body.insertAdjacentHTML('beforeend', `<a href="#${id}">link</a>`);
+    document.body.lastElementChild.click();
+    const target = document.querySelector('#' + id);
+    return [target.getAttribute('class'), target.getAttribute('role'), target.getAttribute('tabindex'), target.getAttribute('aria-label')]
+  });
+  t.assert.equal(classname, 'is-highlight is-activedescendant');
+  t.assert.equal(role, 'img');
+  t.assert.equal(tabindex, '0');
+  t.assert.equal(arialabel, 'level 1');
+});
+
 await test('links: activating  with ENTER', async (t) => {
   await page.goto('http://localhost:8080/test/');
   await page.keyboard.press('Tab');
