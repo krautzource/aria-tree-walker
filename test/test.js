@@ -153,7 +153,7 @@ await test('In tree, navigating with clicking: tab moves across', async (t) => {
   });
   t.assert.equal(activedescendantId, 'treeitem2');
 });
-await test('In tree, navigating with clicking: second click on leaf keeps position', async (t) => {
+await test('In tree, navigating with clicking: click on leaf keeps position', async (t) => {
   await page.click('[data-owns-id="treeitem2"]');
   let activedescendantId = await page.evaluate(() => {
     return document.activeElement.getAttribute('data-owns-id');
