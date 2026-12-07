@@ -2,7 +2,7 @@
   "name": "@krautzource/aria-tree-walker",
   "type": "module",
   "version": "3.4.0",
-  "description": "A lightweight walker for labeled aria(-owns) trees",
+  "description": "A lightweight walker for exploring tree-shaped content using ARIA features",
   "main": "dist/aria-tree-walker.js",
   "module": "dist/aria-tree-walker.js",
   "types": "dist/aria-tree-walker.d.ts",
@@ -25,8 +25,7 @@
   },
   "keywords": [
     "accessibility",
-    "aria tree",
-    "aria owns",
+    "aria",
     "tree walker",
     "diagrams",
     "accessible diagram",
