@@ -7,9 +7,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
           node-version: "lts/*"
-      - run: npm install
-      - run: npm test
+      - name: Disable AppArmor (for puppeteer)
+        run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
+      - name: Install dependencies
+        run: npm install
+      - name: Install chrome for puppetteer
+        run: npx puppeteer browsers install chrome
+      - name: Run tests
+        run: npm test

@@ -1,36 +1,18 @@
-.is-activedescendant, .is-highlight {
-  color: #f012be !important;
-}
-
-[data-treewalker]:focus,
-[data-treewalker]:focus-within {
-  background-color: black;
-  color: #ffff;
-}
-
-.house .is-activedescendant,
-.house .is-activedescendant * {
-  outline: 1px solid #f012be;
-}
-
-.aspirin svg:focus,
-.aspirin svg:focus *,
-.aspirin svg:focus-within,
-.aspirin svg:focus-within * {
-  fill: #ffff;
-  stroke: #ffff;
-}
-
-.aspirin svg.is-activedescendant *,
-.aspirin svg .is-activedescendant,
-.aspirin svg .is-activedescendant * {
-  fill: #f012be;
-  stroke: #f012be;
-}
-
 body {
   margin: 2em;
   font-size: 1.33em;
+}
+
+svg {
+  overflow: visible;
+}
+
+mjx-container {
+  display: block;
+}
+mjx-container .is-activedescendant > [data-rect] {
+  stroke: darkred;
+  stroke-width: 100px;
 }
 
 #d3 .node circle {
@@ -62,7 +44,7 @@ body {
 
 #d3 .is-activedescendant,
 #d3 .is-activedescendant circle {
-  fill: #3D9970;
+  fill: #3d9970;
 }
 
 #d3:focus,
@@ -71,5 +53,5 @@ body {
 }
 
 #tikz .is-activedescendant {
-  fill: beige !Important;
+  fill: beige !important;
 }
