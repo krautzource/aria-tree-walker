@@ -1,12 +1,32 @@
-export function extractAbstractTree(node: Node): abstractTree;
+/**
+ * Extracts the abstract tree from the DOM node (or a descendant) with data-owns.
+ * @param {Node} node The target node.
+ * @returns {abstractTree} The abstract tree that stores the relevant (subtree) structure.
+ */
+export declare const extractAbstractTree: (node: Node) => abstractTree;
+/**
+ * The basic tree for the light walker.
+ */
+declare class abstractNode {
+    domnode: HTMLElement;
+    visible: boolean;
+    name: string | null;
+    parent: any;
+    children: any[];
+    /**
+     * @constructor
+     * @param {HTMLElement} node
+     */
+    constructor(node: HTMLElement);
+}
 declare class abstractTree {
+    root: abstractNode;
+    active: abstractNode;
     /**
      *
      * @param {abstractNode} root
      */
     constructor(root: abstractNode);
-    root: abstractNode;
-    active: abstractNode;
     up(): void;
     down(): void;
     left(): void;
@@ -33,20 +53,5 @@ declare class abstractTree {
      * @returns
      */
     findNextVisibleCousin(abstractNode: abstractNode, inReverse?: boolean): abstractNode;
-}
-/**
- * The basic tree for the light walker.
- */
-declare class abstractNode {
-    /**
-     * @constructor
-     * @param {HTMLElement} node
-     */
-    constructor(node: HTMLElement);
-    domnode: HTMLElement;
-    visible: boolean;
-    name: string | null;
-    parent: any;
-    children: any[];
 }
 export {};
