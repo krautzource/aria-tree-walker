@@ -1,6 +1,37 @@
 # Changelog
 
-All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
+
+## [4.0.0-alpha.0](https://github.com/krautzource/aria-tree-walker/compare/v3.4.0...v4.0.0-alpha.0) (2026-12-07)
+
+### ⚠ BREAKING CHANGES
+
+* Faux links (via data-href) no longer supported.
+* initial rewrite towards mobile AT support
+* Removes CJS and IIFE builds and renames ESM build to .js
+
+### Features
+
+* initial rewrite towards mobile AT support ([e62f4c8](https://github.com/krautzource/aria-tree-walker/commit/e62f4c868a7426af5d8dcefb47ca7989e4f62afd)), references [#44](https://github.com/krautzource/aria-tree-walker/issues/44)
+* **navigator:** click event handler ([3864412](https://github.com/krautzource/aria-tree-walker/commit/386441243546e6d927318ae28b53ec84a1e75518)), references [#44](https://github.com/krautzource/aria-tree-walker/issues/44)
+* **navigator:** for SVGs, improve click area ([46d4753](https://github.com/krautzource/aria-tree-walker/commit/46d4753708b1b82a0c66028df7bebd2b48b2fdc9)), references [#44](https://github.com/krautzource/aria-tree-walker/issues/44)
+* remove cjs and iife build; rename esm build to .js ([6d0875d](https://github.com/krautzource/aria-tree-walker/commit/6d0875d420b8cf5260463bb54f2ce2410444ca85))
+* remove custom link handling ([12243f1](https://github.com/krautzource/aria-tree-walker/commit/12243f1d9022362cb5764f29566840299fbdba4a)), closes [#57](https://github.com/krautzource/aria-tree-walker/issues/57)
+
+### Bug Fixes
+
+* **navigator.js:** add click-capturing rect at end of enabled nodes ([acb0212](https://github.com/krautzource/aria-tree-walker/commit/acb02127f983037e8e4babc33316ce6cc332d856)), references [#44](https://github.com/krautzource/aria-tree-walker/issues/44)
+* **navigator.js:** byFocus when abstractTree and DOM do not match ([4205575](https://github.com/krautzource/aria-tree-walker/commit/4205575b33751fe064a7cf69aeca3ea43360d77d)), references [#58](https://github.com/krautzource/aria-tree-walker/issues/58)
+* **navigator.js:** byFocus when descendant is visible ([d311605](https://github.com/krautzource/aria-tree-walker/commit/d311605618b3542b5d890ae4e496d89ee5f328ea)), references [#62](https://github.com/krautzource/aria-tree-walker/issues/62)
+* **navigator.js:** chrome bug workaround with ID ([e2712eb](https://github.com/krautzource/aria-tree-walker/commit/e2712ebc64866588948a75e77f0adca664a70e3b)), references [#62](https://github.com/krautzource/aria-tree-walker/issues/62)
+* **navigator.js:** moveDown() on leaf ([20853f9](https://github.com/krautzource/aria-tree-walker/commit/20853f994c59727611bb95d4a69f0dd1ebbe568f)), references [#62](https://github.com/krautzource/aria-tree-walker/issues/62)
+* **navigator.js:** on click, move along abstract tree ([336625a](https://github.com/krautzource/aria-tree-walker/commit/336625abada8ccdbaf4794ad8bc8cd3f02844c1c)), references [#44](https://github.com/krautzource/aria-tree-walker/issues/44)
+* **navigator.js:** workaround chrome focus bug ([dbe0345](https://github.com/krautzource/aria-tree-walker/commit/dbe0345f689a266ab0945ea10d96fc26d8bc2c4f)), references [#44](https://github.com/krautzource/aria-tree-walker/issues/44)
+* **navigator:** ensure link targets are focusable ([61d0392](https://github.com/krautzource/aria-tree-walker/commit/61d03920e37f44b20f0fe89122670b10529ae296)), closes [#58](https://github.com/krautzource/aria-tree-walker/issues/58)
+* **package:** update dependencies ([2f6cab1](https://github.com/krautzource/aria-tree-walker/commit/2f6cab1cb4aa9ef46493e07041f05a674fb97408))
+* remove dist/aria-tree-walker.esm.js ([3e59066](https://github.com/krautzource/aria-tree-walker/commit/3e59066b323b4d6feaa3373215cf65cf185b03b3))
+* tree state after byFocus() ([83e97f0](https://github.com/krautzource/aria-tree-walker/commit/83e97f0586e67d8c03c4e31cfebfb27e3c75a0ee)), references [#62](https://github.com/krautzource/aria-tree-walker/issues/62)
+* update type declarations ([bdab7f6](https://github.com/krautzource/aria-tree-walker/commit/bdab7f68db5f7d87092ef9f64447870e7465e8e7)), references [#62](https://github.com/krautzource/aria-tree-walker/issues/62)
 
 ## [3.4.0](https://github.com/krautzource/aria-tree-walker/compare/v3.3.0...v3.4.0) (2022-01-14)
 
