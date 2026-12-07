@@ -132,9 +132,9 @@ await test('In tree, navigating with Tab and Shift+Tab', async (t) => {
   t.assert.equal(activedescendantId, 'treeitem1');
 });
 
-// mix of tab and arrow navigation
+// TODO: mix of tab and arrow navigation
 
-// "Cousin" navigation
+// TODO: "Cousin" navigation
 
 // click exploration
 
