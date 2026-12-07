@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.0.0-alpha.1](https://github.com/krautzource/aria-tree-walker/compare/v4.0.0-alpha.0...v4.0.0-alpha.1) (2026-12-07)
+
 ## [4.0.0-alpha.0](https://github.com/krautzource/aria-tree-walker/compare/v3.4.0...v4.0.0-alpha.0) (2026-12-07)
 
 ### ⚠ BREAKING CHANGES
