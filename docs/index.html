@@ -8,9 +8,8 @@
       <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <h1>A lightweight walker for labeled ARIA trees</h1>
-    <p>This demo requires a browser with support for ES6 modules; anything not IE should work. Other builds of this library are available, see <a href="https://github.com/krautzource/">github.com/krautzource/aria-tree-walker</a>.</p>
-    <p>For screenreader users, any recent release should work, e.g., NVDA, JAWS, Orca; for VoiceOver the instructions work on non-Safari browsers. On mobile, ARIA trees are not well supported in general.</p>
+    <h1>A lightweight walker for tree-like structures</h1>
+    <p>For screenreader users, NVDA, JAWS, Orca, VoiceOver and Narrator should work.</p>
     <p><strong>Try this</strong>: focus a diagram (click on it or tab to it), then use the arrow keys. If you're using a screenreader, use browse mode until you encounter a diagram, then switch out of virtual/browse mode to explore with arrow keys. Depending on the screenreader you may have to move the focus to the diagram.</p>
     <p>If you are <strong>not</strong> a screenreader user, use the options below to get similar results.</p>
     <fieldset>
@@ -29,9 +28,10 @@
     <p>The method works for many types of diagrams such as the following simple diagram of a house.</p>
     <figure class="house">
     <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="388.94" height="390.87"
-    tabindex="0" role="tree" data-owns-id="wikihouse-11"
+    tabindex="0" role="img" data-owns-id="wikihouse-11"
     aria-label="a house with a grey front wall, a dark grey roof with a red chimney and a blue door with a round door knob"
-    data-owns="wikihouse-1 wikihouse-0 wikihouse-4" class="" data-treewalker="">
+    data-label="a house with a grey front wall, a dark grey roof with a red chimney and a blue door with a round door knob"
+    data-owns="wikihouse-1 wikihouse-0 wikihouse-4">
     <defs role="presentation">
         <linearGradient id="n" role="presentation">
             <stop offset="0" stop-color="#fff" role="presentation"></stop>
@@ -103,42 +103,39 @@
     <g color="#000" role="presentation">
         <path fill="url(#o)"
             d="M520.46 487.66L368.91 336 217.37 487.66v179.82c0 1.75.36 3.4 1 4.92a12.61 12.61 0 0 0 2.69 4.02 12.61 12.61 0 0 0 4.02 2.68c1.51.64 3.17 1.01 4.92 1.01h277.83c1.75 0 3.4-.37 4.92-1a12.61 12.61 0 0 0 4.02-2.69 12.61 12.61 0 0 0 2.68-4.02c.64-1.51 1.01-3.17 1.01-4.92V487.66z"
-            overflow="visible" style="marker:none" transform="translate(-174.44 -290.74)" data-owns-id="wikihouse-0" aria-posinset="2" aria-setsize="3"
-            aria-label="grey front wall" role="treeitem" aria-level="1"></path>
-        <g data-owns-id="wikihouse-1" aria-label="a dark grey roof with a red chimney" role="treeitem" aria-level="1" aria-posinset="1" aria-setsize="3"
+            overflow="visible" style="marker:none" transform="translate(-174.44 -290.74)" data-owns-id="wikihouse-0"
+            data-label="grey front wall"></path>
+        <g data-owns-id="wikihouse-1" data-label="a dark grey roof with a red chimney"
             data-owns="wikihouse-2 wikihouse-3">
             <path fill="#a00"
                 d="M55.54 25.25c-1.74 0-3.38.39-4.89 1.03-1.51.64-2.88 1.5-4.03 2.65a12.65 12.65 0 0 0-3.68 8.96v159.03l67.05-67.12V37.89a12.65 12.65 0 0 0-3.68-8.95 12.55 12.55 0 0 0-4.04-2.66 12.64 12.64 0 0 0-4.92-1.03h-41.8z"
-                overflow="visible" style="marker:none" data-owns-id="wikihouse-2" aria-label="a red chimney"
-                role="treeitem" aria-level="2" aria-posinset="1" aria-setsize="2"></path>
+                overflow="visible" style="marker:none" data-owns-id="wikihouse-2" data-label="a red chimney"></path>
             <path fill="#4c4c4c"
                 d="M194.25 0a18.72 18.72 0 0 0-12.97 5.48L5.48 181.38a18.73 18.73 0 1 0 26.5 26.5l162.5-162.61 162.49 162.6a18.73 18.73 0 1 0 26.49-26.48L207.77 5.48A18.72 18.72 0 0 0 194.25 0z"
                 overflow="visible" style="marker:none" data-owns-id="wikihouse-3"
-                aria-label="a dark grey, mono-pitched roof" role="treeitem" aria-level="2" aria-posinset="2" aria-setsize="2"></path>
+                data-label="a dark grey, mono-pitched roof"></path>
         </g>
-        <g data-owns-id="wikihouse-4" aria-label="a blue door with a doorknob" role="treeitem" aria-level="1" aria-posinset="3" aria-setsize="3"
-            data-owns="wikihouse-5 wikihouse-8">
-            <g data-owns-id="wikihouse-5" aria-label="a blue door with a shimmer" role="treeitem" aria-level="2" aria-posinset="1" aria-setsize="2"
-                data-owns="wikihouse-6 wikihouse-7">
+        <g data-owns-id="wikihouse-4" data-label="a blue door with a doorknob" data-owns="wikihouse-5 wikihouse-8">
+            <g data-owns-id="wikihouse-5" data-label="a blue door with a shimmer" data-owns="wikihouse-6 wikihouse-7">
                 <path fill="url(#p)"
                     d="M441.78 680.11H296.05V500.29c0-1.75.36-3.4 1-4.92a12.61 12.61 0 0 1 2.68-4.02 12.61 12.61 0 0 1 4.03-2.68c1.51-.64 3.17-1.01 4.92-1.01h120.47c1.75 0 3.4.37 4.92 1 1.51.65 2.88 1.54 4.02 2.69a12.61 12.61 0 0 1 2.69 4.02c.64 1.51 1 3.17 1 4.92V680.1z"
                     overflow="visible" style="marker:none" transform="translate(-174.44 -290.74)"
-                    data-owns-id="wikihouse-6" aria-label="the blue door frame" role="treeitem" aria-level="3" aria-posinset="1" aria-setsize="2"></path>
+                    data-owns-id="wikihouse-6" data-label="the blue door frame"></path>
                 <path fill="url(#q)"
                     d="M319.7 498.68a12.65 12.65 0 0 0-8.95 3.68 12.55 12.55 0 0 0-2.66 4.03 12.64 12.64 0 0 0-1.03 4.92v69.64h.3c2.9 11 29.34-24.45 61.55-24.45 32.2 0 58.67 35.45 61.57 24.45h.28V511.3a12.65 12.65 0 0 0-3.68-8.95 12.65 12.65 0 0 0-8.96-3.68h-98.43z"
                     overflow="visible" style="marker:none" transform="translate(-174.44 -290.74)"
-                    data-owns-id="wikihouse-7" aria-label="a shimmer on the upper third" role="treeitem" aria-level="3" aria-posinset="1" aria-setsize="2">
+                    data-owns-id="wikihouse-7" data-label="a shimmer on the upper third">
                 </path>
             </g>
-            <g data-owns-id="wikihouse-8" aria-label="a dark gray doorknob with a shimmer" role="treeitem" aria-posinset="2" aria-setsize="2"
-                aria-level="2" data-owns="wikihouse-9 wikihouse-10">
+            <g data-owns-id="wikihouse-8" data-label="a dark gray doorknob with a shimmer"
+                data-owns="wikihouse-9 wikihouse-10">
                 <path fill="#4c4c4c" d="M256.31 293.15a15.74 15.74 0 1 1-31.48 0 15.74 15.74 0 1 1 31.48 0z"
                     overflow="visible" style="marker:none" data-owns-id="wikihouse-9"
-                    aria-label="a dark gray, round doorknob" role="treeitem" aria-level="3" aria-posinset="1" aria-setsize="2"></path>
+                    data-label="a dark gray, round doorknob"></path>
                 <path fill="#e6e6e6"
                     d="M240.57 281.74c-6.3 0-11.43 5.1-11.43 11.4 0 4.28 2.5 7.9 6 9.85-.2-.36-.54-.63-.7-1a11.37 11.37 0 0 1 2.48-12.5 11.38 11.38 0 0 1 12.5-2.45c.38.16.65.46 1 .66a11.26 11.26 0 0 0-9.85-5.96z"
                     opacity=".5" overflow="visible" style="marker:none" data-owns-id="wikihouse-10"
-                    aria-label="a shimmer in the shape of a crescent moon" role="treeitem" aria-level="3" aria-posinset="2" aria-setsize="2"></path>
+                    data-label="a shimmer in the shape of a crescent moon"></path>
             </g>
         </g>
     </g>
@@ -146,150 +143,141 @@
 
       <figcaption>SVG modified from <a href="https://commons.wikimedia.org/wiki/File:House.svg">barretr (Open Clip Art Library) [CC0], via Wikimedia Commons</a>.</figcaption>
     </figure>
+  
     <h2>A chemical diagram</h2>
     <p>A more complex example are diagrams rich of structural information such as the following chemical diagram.</p>
     <figure class="aspirin">
-    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="336"
-	height="279" viewBox="-0.5 -0.311 336 279" enable-background="new -0.5 -0.311 336 279" xml:space="preserve"
-	tabindex="0" role="tree" data-owns-id="aspirin-0" aria-label="Aspirin"
-	data-owns="aspirin-1 aspirin-8 aspirin-12 aspirin-13" class="" data-treewalker="">
-	<g aria="hidden" role="presentation">
-		<defs role="presentation">
-			<path id="XMLID_4_" d="M0,3.689L0,3.689L0,3.689L0,3.689L0,3.689z M337.44,280.649 M0,3.689"
-				role="presentation"></path>
+    <svg width="336" height="279" viewBox="-0.5 -0.311 336 279" enable-background="new -0.5 -0.311 336 279"
+	tabindex="0" role="img" data-owns-id="aspirin-0" aria-label="Aspirin" data-label="Aspirin"
+	data-owns="aspirin-1 aspirin-8 aspirin-12 aspirin-13">
+	<g>
+		<defs>
+			<path id="XMLID_4_" d="M0,3.689L0,3.689L0,3.689L0,3.689L0,3.689z M337.44,280.649 M0,3.689"></path>
 		</defs>
-		<clipPath id="XMLID_1_" role="presentation">
-			<use xlink:href="#XMLID_4_" role="presentation"></use>
+		<clipPath id="XMLID_1_">
+			<use xlink:href="#XMLID_4_"></use>
 		</clipPath>
 	</g>
-	<g data-owns-id="aspirin-1" aria-label="Benzene ring Substitutions at positions 1 and 2." role="treeitem"
-		aria-level="1" data-owns="aspirin-2 aspirin-3 aspirin-4 aspirin-5 aspirin-6 aspirin-7">
-
-		<g data-owns-id="aspirin-2" aria-label="Double bond to Carbon 1 and Carbon 2." role="treeitem" aria-level="2">
+	<g data-owns-id="aspirin-1" data-label="Benzene ring Substitutions at positions 1 and 2."
+		data-owns="aspirin-2 aspirin-3 aspirin-4 aspirin-5 aspirin-6 aspirin-7">
+		<g data-owns-id="aspirin-2" data-label="Double bond to Carbon 1 and Carbon 2.">
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="82.92" y1="131.489" x2="145.56" y2="167.489" role="presentation"></line>
+				stroke-miterlimit="10" x1="82.92" y1="131.489" x2="145.56" y2="167.489"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd" points="82.68,133.049 82.68,131.37 84.24,130.41 145.68,165.93 145.68,167.729
-	144.12,168.569 82.68,133.049 " role="presentation"></polyline>
+	144.12,168.569 82.68,133.049 "></polyline>
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="82.92" y1="141.569" x2="136.8" y2="172.529" role="presentation"></line>
+				stroke-miterlimit="10" x1="82.92" y1="141.569" x2="136.8" y2="172.529"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd"
-				points="81.96,142.77 83.4,140.13 137.76,171.449 136.2,174.09 81.96,142.77 " role="presentation">
+				points="81.96,142.77 83.4,140.13 137.76,171.449 136.2,174.09 81.96,142.77 ">
 			</polyline>
 		</g>
-		<g data-owns-id="aspirin-3" aria-label="Single bond to Carbon 2 and Carbon 3." role="treeitem" aria-level="2">
+		<g data-owns-id="aspirin-3" data-label="Single bond to Carbon 2 and Carbon 3.">
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="145.68" y1="167.85" x2="145.68" y2="240.21" role="presentation"></line>
+				stroke-miterlimit="10" x1="145.68" y1="167.85" x2="145.68" y2="240.21"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd" points="144.12,168.569 145.68,167.729 147.24,168.569 147.24,241.289
-	144.12,239.609 144.12,168.569 " role="presentation"></polyline>
+	144.12,239.609 144.12,168.569 "></polyline>
 		</g>
-		<g data-owns-id="aspirin-4" aria-label="Double bond to Carbon 3 and Carbon 4." role="treeitem" aria-level="2">
+		<g data-owns-id="aspirin-4" data-label="Double bond to Carbon 3 and Carbon 4.">
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="145.56" y1="240.569" x2="82.92" y2="276.689" role="presentation"></line>
+				stroke-miterlimit="10" x1="145.56" y1="240.569" x2="82.92" y2="276.689"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd" points="144.12,239.609 147.24,241.289 82.68,278.609 82.68,275.01
-	144.12,239.609 " role="presentation"></polyline>
+	144.12,239.609 "></polyline>
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="136.8" y1="235.529" x2="82.92" y2="266.609" role="presentation"></line>
+				stroke-miterlimit="10" x1="136.8" y1="235.529" x2="82.92" y2="266.609"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd"
-				points="136.2,234.09 137.76,236.729 83.4,268.05 81.96,265.409 136.2,234.09 " role="presentation">
+				points="136.2,234.09 137.76,236.729 83.4,268.05 81.96,265.409 136.2,234.09 ">
 			</polyline>
 		</g>
-		<g data-owns-id="aspirin-5" aria-label="Single bond to Carbon 4 and Carbon 5." role="treeitem" aria-level="2">
+		<g data-owns-id="aspirin-5" data-label="Single bond to Carbon 4 and Carbon 5.">
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="82.56" y1="276.689" x2="19.92" y2="240.569" role="presentation"></line>
+				stroke-miterlimit="10" x1="82.56" y1="276.689" x2="19.92" y2="240.569"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd" points="82.68,275.01 82.68,278.609 18.24,241.289 21.24,239.609 82.68,275.01
-	" role="presentation"></polyline>
+	"></polyline>
 		</g>
-		<g data-owns-id="aspirin-6" aria-label="Single bond to Carbon 5 and Carbon 1" role="treeitem" aria-level="2">
+		<g data-owns-id="aspirin-6" data-label="Single bond to Carbon 5 and Carbon 1">
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="19.68" y1="240.21" x2="19.68" y2="167.85" role="presentation"></line>
+				stroke-miterlimit="10" x1="19.68" y1="240.21" x2="19.68" y2="167.85"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd" points="21.24,239.609 18.24,241.289 18.24,166.89 21.24,168.569 21.24,239.609
-	" role="presentation"></polyline>
+	"></polyline>
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="28.44" y1="235.17" x2="28.44" y2="172.89" role="presentation"></line>
+				stroke-miterlimit="10" x1="28.44" y1="235.17" x2="28.44" y2="172.89"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd"
-				points="30,235.409 26.88,235.409 26.88,172.77 30,172.77 30,235.409 " role="presentation"></polyline>
+				points="30,235.409 26.88,235.409 26.88,172.77 30,172.77 30,235.409 "></polyline>
 		</g>
 		<g data-owns-id="aspirin-7"
-			aria-label="Carbon 3 bonded to 1 hydrogen. single bonded to Carbon 4. double bonded to Carbon 2."
-			role="treeitem" aria-level="2">
+			data-label="Carbon 3 bonded to 1 hydrogen. single bonded to Carbon 4. double bonded to Carbon 2.">
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="19.92" y1="167.489" x2="82.56" y2="131.489" role="presentation"></line>
+				stroke-miterlimit="10" x1="19.92" y1="167.489" x2="82.56" y2="131.489"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd" points="21.24,168.569 18.24,166.89 81.12,130.41 82.68,131.37 82.68,133.049
-	21.24,168.569 " role="presentation"></polyline>
+	21.24,168.569 "></polyline>
 		</g>
 	</g>
-	<g data-owns-id="aspirin-8" aria-label="Functional group Carboxylic acid." role="treeitem" aria-level="1"
+	<g data-owns-id="aspirin-8" data-label="Functional group Carboxylic acid."
 		data-owns="aspirin-9 aspirin-10 aspirin-11">
-		<g data-owns-id="aspirin-9" aria-label="Single bond from Carbon 1 to Benzene ring." role="treeitem"
-			aria-level="2">
+		<g data-owns-id="aspirin-9" data-label="Single bond from Carbon 1 to Benzene ring.">
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="82.68" y1="58.77" x2="82.68" y2="131.129" role="presentation"></line>
+				stroke-miterlimit="10" x1="82.68" y1="58.77" x2="82.68" y2="131.129"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd" points="81.12,57.81 84.24,59.489 84.24,130.41 82.68,131.37 81.12,130.41
-	81.12,57.81 " role="presentation"></polyline>
+	81.12,57.81 "></polyline>
 		</g>
-		<g data-owns-id="aspirin-10" aria-label="Oxygen 1. double bonded to Carbon 1." role="treeitem" aria-level="2">
+		<g data-owns-id="aspirin-10" data-label="Oxygen 1. double bonded to Carbon 1.">
 			<text transform="matrix(1 0 0 1 2.1602 38.6094)" font-family="'Arial'" font-size="45"
-				role="presentation">O</text>
+				aria-hidden="true">O</text>
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="33.24" y1="35.25" x2="82.56" y2="63.449" role="presentation"></line>
+				stroke-miterlimit="10" x1="33.24" y1="35.25" x2="82.56" y2="63.449"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd"
-				points="32.4,36.33 33.84,33.689 83.4,62.37 81.96,65.009 32.4,36.33 " role="presentation"></polyline>
+				points="32.4,36.33 33.84,33.689 83.4,62.37 81.96,65.009 32.4,36.33 "></polyline>
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="37.68" y1="27.689" x2="86.88" y2="55.89" role="presentation"></line>
+				stroke-miterlimit="10" x1="37.68" y1="27.689" x2="86.88" y2="55.89"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd"
-				points="36.72,28.77 38.28,26.129 87.84,54.81 86.28,57.449 36.72,28.77 " role="presentation"></polyline>
+				points="36.72,28.77 38.28,26.129 87.84,54.81 86.28,57.449 36.72,28.77 "></polyline>
 		</g>
-		<g data-owns-id="aspirin-11" aria-label="Oxygen 2 bonded to 1 hydrogen. single bonded to Carbon 1."
-			role="treeitem" aria-level="2">
+		<g data-owns-id="aspirin-11" data-label="Oxygen 2 bonded to 1 hydrogen. single bonded to Carbon 1.">
 			<text transform="matrix(1 0 0 1 128.04 38.6094)" font-family="'Arial'" font-size="45"
-				role="presentation">OH</text>
+				aria-hidden="true">OH</text>
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="129.6" y1="31.649" x2="82.92" y2="58.41" role="presentation"></line>
+				stroke-miterlimit="10" x1="129.6" y1="31.649" x2="82.92" y2="58.41"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd"
-				points="129.12,30.089 130.56,32.729 84.24,59.489 81.12,57.81 129.12,30.089 " role="presentation">
+				points="129.12,30.089 130.56,32.729 84.24,59.489 81.12,57.81 129.12,30.089 ">
 			</polyline>
 		</g>
 	</g>
-	<g data-owns-id="aspirin-12" aria-label="Single bond from Oxygen 1 in Ester to Carbon 2 in Benzene ring."
-		role="treeitem" aria-level="1">
+	<g data-owns-id="aspirin-12" data-label="Single bond from Oxygen 1 in Ester to Carbon 2 in Benzene ring.">
 		<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-			stroke-miterlimit="10" x1="192.6" y1="140.729" x2="145.92" y2="167.489" role="presentation"></line>
+			stroke-miterlimit="10" x1="192.6" y1="140.729" x2="145.92" y2="167.489"></line>
 		<polyline fill-rule="evenodd" clip-rule="evenodd" points="192.12,139.169 193.56,141.81 147.24,168.569 145.68,167.729
-	145.68,165.93 192.12,139.169 " role="presentation"></polyline>
+	145.68,165.93 192.12,139.169 "></polyline>
 	</g>
-	<g data-owns-id="aspirin-13" aria-label="Functional group Ester." role="treeitem" aria-level="1"
+	<g data-owns-id="aspirin-13" data-label="Functional group Ester."
 		data-owns="aspirin-14 aspirin-15 aspirin-16 aspirin-17">
 		<text transform="matrix(1 0 0 1 191.04 147.6895)" font-family="'Arial'" font-size="45" data-owns-id="aspirin-14"
-			aria-label="Oxygen 1." role="treeitem" aria-level="2">O</text>
-		<g data-owns-id="aspirin-15" aria-label="Single bond, from to Oxygen 1 to Carbon 1." role="treeitem"
-			aria-level="2">
+			data-label="Oxygen 1." aria-hidden="true">O</text>
+		<g data-owns-id="aspirin-15" data-label="Single bond, from to Oxygen 1 to Carbon 1.">
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="271.44" y1="167.489" x2="224.4" y2="140.489" role="presentation"></line>
+				stroke-miterlimit="10" x1="271.44" y1="167.489" x2="224.4" y2="140.489"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd"
-				points="271.56,165.93 271.56,169.409 223.44,141.689 225,139.049 271.56,165.93" role="presentation">
+				points="271.56,165.93 271.56,169.409 223.44,141.689 225,139.049 271.56,165.93">
 			</polyline>
 		</g>
-		<g data-owns-id="aspirin-16" aria-label="Single bond, from Carbon 1 to Carbon 2." role="treeitem"
-			aria-level="2">
+		<g data-owns-id="aspirin-16" data-label="Single bond, from Carbon 1 to Carbon 2.">
 			<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-				stroke-miterlimit="10" x1="334.44" y1="131.489" x2="271.8" y2="167.489" role="presentation"></line>
+				stroke-miterlimit="10" x1="334.44" y1="131.489" x2="271.8" y2="167.489"></line>
 			<polyline fill-rule="evenodd" clip-rule="evenodd" points="333.84,130.049 334.56,131.37 335.28,132.689 271.56,169.409
-	271.56,165.93 333.84,130.049 " role="presentation"></polyline>
+	271.56,165.93 333.84,130.049 "></polyline>
 		</g>
-		<g data-owns-id="aspirin-17" aria-label="Oxygen 2. double bonded to Carbon 1." role="treeitem" aria-level="2"
+		<g data-owns-id="aspirin-17" data-label="Oxygen 2. double bonded to Carbon 1."
 			data-owns="aspirin-18 aspirin-19">
 			<text transform="matrix(1 0 0 1 254.04 256.7695)" font-family="'Arial'" font-size="45"
-				data-owns-id="aspirin-18" aria-label="Oxygen 2." role="treeitem" aria-level="3">O</text>
-			<g data-owns-id="aspirin-19" aria-label="Double bond from Oxygen 2 to Carbon 1." role="treeitem"
-				aria-level="3">
+				data-owns-id="aspirin-18" data-label="Oxygen 2." aria-hidden="true">O</text>
+			<g data-owns-id="aspirin-19" data-label="Double bond from Oxygen 2 to Carbon 1.">
 				<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-					stroke-miterlimit="10" x1="276" y1="221.729" x2="276" y2="165.329" role="presentation"></line>
+					stroke-miterlimit="10" x1="276" y1="221.729" x2="276" y2="165.329"></line>
 				<polyline fill-rule="evenodd" clip-rule="evenodd" points="277.44,221.97 274.44,221.97 274.44,165.209 277.44,165.209
-	277.44,221.97 " role="presentation"></polyline>
+	277.44,221.97 "></polyline>
 				<line fill="currentColor" stroke="currentColor" stroke-width="0.12" stroke-linecap="square"
-					stroke-miterlimit="10" x1="267.24" y1="221.729" x2="267.24" y2="165.329" role="presentation"></line>
+					stroke-miterlimit="10" x1="267.24" y1="221.729" x2="267.24" y2="165.329"></line>
 				<polyline fill-rule="evenodd" clip-rule="evenodd" points="268.8,221.97 265.68,221.97 265.68,165.209 268.8,165.209 268.8,221.97
-	" role="presentation"></polyline>
+	"></polyline>
 			</g>
 		</g>
 	</g>
@@ -297,1025 +285,24 @@
 
       <figcaption>SVG modified from <a href="https://commons.wikimedia.org/wiki/File:Aspirin-skeletal.svg">Originally User:Benjah-bmm27 [Public domain], via Wikimedia Commons</a> with annotations courtesy of <a href="https://progressiveaccess.com/">Progressive Access</a>.</figcaption>
     </figure>
+
     <h2>A diagram created with D3.js</h2>
     <p>Another typical use case are diagrams created with D3 such as the simple (pre-rendered) tree diagram below. Of course it is also possible to <a href="./d3/">do this client-side</a>.</p>
-    <svg data-treewalker="" id="d3" role="tree" aria-label="A simple tree diagram about encyclopedia structure" aria-description="Focus to navigate with arrow keys." data-owns="encyclopedia" width="300" height="300"><g transform="translate(-40,40)"><path class="link" d="M128.57142857142856,100C128.57142857142856,0 171.42857142857142,100 171.42857142857142,0"></path><path class="link" d="M214.28571428571428,100C214.28571428571428,0 171.42857142857142,100 171.42857142857142,0"></path><path class="link" d="M85.71428571428571,200C85.71428571428571,100 128.57142857142856,200 128.57142857142856,100"></path><path class="link" d="M171.42857142857142,200C171.42857142857142,100 128.57142857142856,200 128.57142857142856,100"></path><g class="node node--internal" data-owns-id="encyclopedia" role="treeitem" aria-level="1" aria-label="encyclopedia" data-owns="culture science" transform="translate(171.42857142857142,0)"><circle r="2.5"></circle><text dy="-1em" x="36" style="text-anchor: end;">encyclopedia</text></g><g class="node node--internal" data-owns-id="culture" role="treeitem" aria-level="2" aria-label="culture" data-owns="art craft" transform="translate(128.57142857142856,100)"><circle r="2.5"></circle><text dy="-1em" x="21" style="text-anchor: end;">culture</text></g><g class="node node--leaf" data-owns-id="science" role="treeitem" aria-level="2" aria-label="science" data-owns="" transform="translate(214.28571428571428,100)"><circle r="2.5"></circle><text dy="0.3em" x="8" style="text-anchor: start;">science</text></g><g class="node node--leaf" data-owns-id="art" role="treeitem" aria-level="3" aria-label="art" data-owns="" transform="translate(85.71428571428571,200)"><circle r="2.5"></circle><text dy="0.3em" x="8" style="text-anchor: start;">art</text></g><g class="node node--leaf" data-owns-id="craft" role="treeitem" aria-level="3" aria-label="craft" data-owns="" transform="translate(171.42857142857142,200)"><circle r="2.5"></circle><text dy="0.3em" x="8" style="text-anchor: start;">craft</text></g></g></svg>
+    <svg id="d3" role="img" aria-label="A simple tree diagram about encyclopedia structure" data-label="A simple tree diagram about encyclopedia structure" aria-description="Focus to navigate with arrow keys." data-owns-id="d3" data-owns="encyclopedia" width="300" height="300"><g transform="translate(-40,40)"><path class="link" d="M128.57142857142856,100C128.57142857142856,0 171.42857142857142,100 171.42857142857142,0"></path><path class="link" d="M214.28571428571428,100C214.28571428571428,0 171.42857142857142,100 171.42857142857142,0"></path><path class="link" d="M85.71428571428571,200C85.71428571428571,100 128.57142857142856,200 128.57142857142856,100"></path><path class="link" d="M171.42857142857142,200C171.42857142857142,100 128.57142857142856,200 128.57142857142856,100"></path><g data-owns-id="encyclopedia" data-label="encyclopedia" data-owns="culture science" transform="translate(171.42857142857142,0)"><circle r="2.5"></circle><text aria-hidden="true" dy="-1em" x="36" style="text-anchor: end;">encyclopedia</text></g><g data-owns-id="culture" data-label="culture" data-owns="art craft" transform="translate(128.57142857142856,100)"><circle r="2.5"></circle><text aria-hidden="true" dy="-1em" x="21" style="text-anchor: end;">culture</text></g><g data-owns-id="science" data-label="science" transform="translate(214.28571428571428,100)"><circle r="2.5"></circle><text dy="0.3em" x="8" style="text-anchor: start;">science</text></g><g data-owns-id="art" data-label="art" transform="translate(85.71428571428571,200)"><circle r="2.5"></circle><text aria-hidden="true" dy="0.3em" x="8" style="text-anchor: start;">art</text></g><g data-owns-id="craft" data-label="craft" transform="translate(171.42857142857142,200)"><circle r="2.5"></circle><text aria-hidden="true" dy="0.3em" x="8" style="text-anchor: start;">craft</text></g></g></svg>
+
     <h2>Musical score</h2>
     <p>This technique can also be applied to other structured content such as musical scores, see this <a href="./music/">simple example score</a>.</p>
+
     <h2>An equation in SVG</h2>
     <p>Another typical use case is equational content such as the following SVG describing the solution to the quadratic equation, created with <a href="https://www.mathjax.org">MathJax</a> and <a href="https://github.com/zorkow/speech-rule-engine/">Speech Rule Engine</a> (with additional post-processing, see the doc sources here).</p>
-    <mjx-container class="MathJax" jax="SVG" display="true" width="full" style="min-width: 30.167ex;"><svg style="vertical-align: -2.08ex; min-width: 30.167ex;" xmlns="http://www.w3.org/2000/svg" width="100%" height="5.291ex" role="tree" data-treewalker  xmlns:xlink="http://www.w3.org/1999/xlink" data-owns="28" aria-label="StartLayout 1st Row  with Label left parenthesis 1 right parenthesis EndLabel x equals StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction EndLayout" aria-braillelabel="⠭⠀⠨⠅⠀⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼⠀⠀⠀⠷⠂⠾" aria-level="1"><defs role="presentation"><path id="MJX-1-TEX-I-1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z" role="presentation"></path><path id="MJX-1-TEX-N-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" role="presentation"></path><path id="MJX-1-TEX-N-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z" role="presentation"></path><path id="MJX-1-TEX-I-1D44F" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z" role="presentation"></path><path id="MJX-1-TEX-N-B1" d="M56 320T56 333T70 353H369V502Q369 651 371 655Q376 666 388 666Q402 666 405 654T409 596V500V353H707Q722 345 722 333Q722 320 707 313H409V40H707Q722 32 722 20T707 0H70Q56 7 56 20T70 40H369V313H70Q56 320 56 333Z" role="presentation"></path><path id="MJX-1-TEX-N-221A" d="M95 178Q89 178 81 186T72 200T103 230T169 280T207 309Q209 311 212 311H213Q219 311 227 294T281 177Q300 134 312 108L397 -77Q398 -77 501 136T707 565T814 786Q820 800 834 800Q841 800 846 794T853 782V776L620 293L385 -193Q381 -200 366 -200Q357 -200 354 -197Q352 -195 256 15L160 225L144 214Q129 202 113 190T95 178Z" role="presentation"></path><path id="MJX-1-TEX-N-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" role="presentation"></path><path id="MJX-1-TEX-N-34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z" role="presentation"></path><path id="MJX-1-TEX-N-2062" d="" role="presentation"></path><path id="MJX-1-TEX-I-1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" role="presentation"></path><path id="MJX-1-TEX-I-1D450" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z" role="presentation"></path><path id="MJX-1-TEX-N-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" role="presentation"></path><path id="MJX-1-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" role="presentation"></path><path id="MJX-1-TEX-N-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" role="presentation"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(0.0181,-0.0181) translate(0, -1419.2)" role="presentation"><g data-mml-node="math" role="presentation"><g data-mml-node="mtable" transform="translate(2078,0) translate(-2078,0)" data-owns-id="29" role="presentation"><g transform="translate(0 1419.2) matrix(1 0 0 -1 0 0) scale(55.25)" role="presentation"><svg data-table="true" preserveAspectRatio="xMidYMid" viewBox="4589 -1419.2 1 2338.5" role="presentation"><g transform="matrix(1 0 0 -1 0 0)" role="presentation"><g data-mml-node="mlabeledtr" transform="translate(0,-223.2)" data-owns-id="28" aria-level="2" aria-posinset="1" aria-setsize="1" aria-label="1st Row with Label left parenthesis 1 right parenthesis EndLabel x equals StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction" aria-braillelabel="⠭⠀⠨⠅⠀⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼⠀⠀⠀⠷⠂⠾" role="treeitem" aria-hidden="true" data-owns="1 26"><g data-mml-node="mtd" role="presentation"><g data-mml-node="mrow" data-owns-id="26" aria-level="3" aria-posinset="2" aria-setsize="2" aria-label="x equals StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction" aria-braillelabel="⠭⠀⠨⠅⠀⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼" role="treeitem" aria-hidden="true" data-owns="2 3 25"><g data-mml-node="mi" data-owns-id="2" aria-level="4" aria-posinset="1" aria-setsize="3" aria-label="x" aria-braillelabel="⠭" role="treeitem" aria-hidden="true"><use data-c="1D465" xlink:href="#MJX-1-TEX-I-1D465" role="presentation"></use></g><g data-mml-node="mo" transform="translate(849.8,0)" data-owns-id="3" aria-level="4" aria-posinset="2" aria-setsize="3" aria-label="equals" aria-braillelabel="⠨⠅" role="treeitem" aria-hidden="true"><use data-c="3D" xlink:href="#MJX-1-TEX-N-3D" role="presentation"></use></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(1905.6,0)" role="presentation"><g data-mml-node="mfrac" data-owns-id="25" aria-level="4" aria-posinset="3" aria-setsize="3" aria-label="StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction" aria-braillelabel="⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼" role="treeitem" aria-hidden="true" data-owns="20 24"><g data-mml-node="mrow" transform="translate(220,676)" data-owns-id="20" aria-level="5" aria-posinset="1" aria-setsize="2" aria-label="Numerator negative b plus or minus StartRoot b squared minus 4 a c EndRoot" aria-braillelabel="⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻" role="treeitem" aria-hidden="true" data-owns="19 6 18"><g data-mml-node="mrow" data-owns-id="19" aria-level="6" aria-posinset="1" aria-setsize="3" aria-label="negative b" aria-braillelabel="⠤⠃" role="treeitem" aria-hidden="true" data-owns="4 5"><g data-mml-node="mo" data-owns-id="4" aria-level="7" aria-posinset="1" aria-setsize="2" aria-label="minus" aria-braillelabel="⠤" role="treeitem" aria-hidden="true"><use data-c="2212" xlink:href="#MJX-1-TEX-N-2212" role="presentation"></use></g><g data-mml-node="mi" transform="translate(778,0)" data-owns-id="5" aria-level="7" aria-posinset="2" aria-setsize="2" aria-label="b" aria-braillelabel="⠃" role="treeitem" aria-hidden="true"><use data-c="1D44F" xlink:href="#MJX-1-TEX-I-1D44F" role="presentation"></use></g></g><g data-mml-node="mo" transform="translate(1429.2,0)" data-owns-id="6" aria-level="6" aria-posinset="2" aria-setsize="3" aria-label="plus or minus" aria-braillelabel="⠬⠤" role="treeitem" aria-hidden="true"><use data-c="B1" xlink:href="#MJX-1-TEX-N-B1" role="presentation"></use></g><g data-mml-node="msqrt" transform="translate(2429.4,0)" data-owns-id="18" aria-level="6" aria-posinset="3" aria-setsize="3" aria-label="StartRoot b squared minus 4 a c EndRoot" aria-braillelabel="⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻" role="treeitem" aria-hidden="true" data-owns="17"><g transform="translate(853,0)" role="presentation"><g data-mml-node="mrow" data-owns-id="17" aria-level="7" aria-posinset="1" aria-setsize="1" aria-label="Radicand b squared minus 4 a c" aria-braillelabel="⠃⠘⠆⠐⠤⠲⠁⠉" role="treeitem" aria-hidden="true" data-owns="9 10 16"><g data-mml-node="msup" data-owns-id="9" aria-level="8" aria-posinset="1" aria-setsize="3" aria-label="b squared" aria-braillelabel="⠃⠘⠆⠐" role="treeitem" aria-hidden="true" data-owns="7 8"><g data-mml-node="mi" data-owns-id="7" aria-level="9" aria-posinset="1" aria-setsize="2" aria-label="Base b" aria-braillelabel="⠃" role="treeitem" aria-hidden="true"><use data-c="1D44F" xlink:href="#MJX-1-TEX-I-1D44F" role="presentation"></use></g><g data-mml-node="mn" transform="translate(462,289) scale(0.707)" data-owns-id="8" aria-level="9" aria-posinset="2" aria-setsize="2" aria-label="Exponent 2" aria-braillelabel="⠆" role="treeitem" aria-hidden="true"><use data-c="32" xlink:href="#MJX-1-TEX-N-32" role="presentation"></use></g></g><g data-mml-node="mo" transform="translate(1087.8,0)" data-owns-id="10" aria-level="8" aria-posinset="2" aria-setsize="3" aria-label="minus" aria-braillelabel="⠤" role="treeitem" aria-hidden="true"><use data-c="2212" xlink:href="#MJX-1-TEX-N-2212" role="presentation"></use></g><g data-mml-node="mrow" transform="translate(2088,0)" data-owns-id="16" aria-level="8" aria-posinset="3" aria-setsize="3" aria-label="4 a c" aria-braillelabel="⠲⠁⠉" role="treeitem" aria-hidden="true" data-owns="11 14 12 15 13"><g data-mml-node="mn" data-owns-id="11" aria-level="9" aria-posinset="1" aria-setsize="5" aria-label="4" aria-braillelabel="⠲" role="treeitem" aria-hidden="true"><use data-c="34" xlink:href="#MJX-1-TEX-N-34" role="presentation"></use></g><g data-mml-node="mo" transform="translate(500,0)" data-owns-id="14" aria-level="9" aria-posinset="2" aria-setsize="5" aria-label="times" aria-braillelabel="⠈⠡" role="treeitem" aria-hidden="true"><use data-c="2062" xlink:href="#MJX-1-TEX-N-2062" role="presentation"></use></g><g data-mml-node="mi" transform="translate(500,0)" data-owns-id="12" aria-level="9" aria-posinset="3" aria-setsize="5" aria-label="a" aria-braillelabel="⠁" role="treeitem" aria-hidden="true"><use data-c="1D44E" xlink:href="#MJX-1-TEX-I-1D44E" role="presentation"></use></g><g data-mml-node="mo" transform="translate(1029,0)" data-owns-id="15" aria-level="9" aria-posinset="4" aria-setsize="5" aria-label="times" aria-braillelabel="⠈⠡" role="treeitem" aria-hidden="true"><use data-c="2062" xlink:href="#MJX-1-TEX-N-2062" role="presentation"></use></g><g data-mml-node="mi" transform="translate(1029,0)" data-owns-id="13" aria-level="9" aria-posinset="5" aria-setsize="5" aria-label="c" aria-braillelabel="⠉" role="treeitem" aria-hidden="true"><use data-c="1D450" xlink:href="#MJX-1-TEX-I-1D450" role="presentation"></use></g></g></g></g><g data-mml-node="mo" transform="translate(0,106.5)" role="presentation"><use data-c="221A" xlink:href="#MJX-1-TEX-N-221A" role="presentation"></use></g><rect width="3550" height="60" x="853" y="846.5" role="presentation"></rect></g></g><g data-mml-node="mrow" transform="translate(3121.7,-686)" data-owns-id="24" aria-level="5" aria-posinset="2" aria-setsize="2" aria-label="Denominator 2 a" aria-braillelabel="⠆⠁" role="treeitem" aria-hidden="true" data-owns="21 23 22"><g data-mml-node="mn" data-owns-id="21" aria-level="6" aria-posinset="1" aria-setsize="3" aria-label="2" aria-braillelabel="⠆" role="treeitem" aria-hidden="true"><use data-c="32" xlink:href="#MJX-1-TEX-N-32" role="presentation"></use></g><g data-mml-node="mo" transform="translate(500,0)" data-owns-id="23" aria-level="6" aria-posinset="2" aria-setsize="3" aria-label="times" aria-braillelabel="⠈⠡" role="treeitem" aria-hidden="true"><use data-c="2062" xlink:href="#MJX-1-TEX-N-2062" role="presentation"></use></g><g data-mml-node="mi" transform="translate(500,0)" data-owns-id="22" aria-level="6" aria-posinset="3" aria-setsize="3" aria-label="a" aria-braillelabel="⠁" role="treeitem" aria-hidden="true"><use data-c="1D44E" xlink:href="#MJX-1-TEX-I-1D44E" role="presentation"></use></g></g><rect width="7032.4" height="60" x="120" y="220" role="presentation"></rect></g></g></g></g></g></g></svg><svg data-labels="true" preserveAspectRatio="xMinYMid" viewBox="0 -1419.2 1 2338.5" role="presentation"><g data-labels="true" transform="matrix(1 0 0 -1 0 0)" role="presentation"><g data-mml-node="mtd" id="mjx-eqn:1" transform="translate(0,526.8)" data-owns-id="1" aria-level="3" aria-posinset="1" aria-setsize="2" aria-label="1st Column left parenthesis 1 right parenthesis" aria-braillelabel="⠷⠂⠾" role="treeitem" aria-hidden="true" data-owns="0"><text data-id-align="true" role="presentation"></text><g data-idbox="true" transform="translate(0,-750)" role="presentation"><g data-mml-node="mtext" data-owns-id="0" aria-level="4" aria-posinset="1" aria-setsize="1" aria-label="left parenthesis 1 right parenthesis" aria-braillelabel="⠷⠂⠾" role="treeitem" aria-hidden="true"><use data-c="28" xlink:href="#MJX-1-TEX-N-28" role="presentation"></use><use data-c="31" xlink:href="#MJX-1-TEX-N-31" transform="translate(389,0)" role="presentation"></use><use data-c="29" xlink:href="#MJX-1-TEX-N-29" transform="translate(889,0)" role="presentation"></use></g></g></g></g></svg></g></g></g></g></svg></mjx-container>
-    <h2>An equation in CSS</h2>
-    <p>This approach is independent of the markup; here is the same equation laid out using HTML with CSS.</p>
-    <style>
-mjx-container[jax="CHTML"] {
-  line-height: 0;
-}
+    <mjx-container aria-braillelabel="⠭⠀⠨⠅⠀⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼⠀⠀⠀⠷⠂⠾" aria-label="StartLayout 1st Row  with Label left parenthesis 1 right parenthesis EndLabel x equals StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction EndLayout" data-braillelabel="⠭⠀⠨⠅⠀⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼⠀⠀⠀⠷⠂⠾" data-label="StartLayout 1st Row  with Label left parenthesis 1 right parenthesis EndLabel x equals StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction EndLayout" data-owns-id="32" data-owns="31" role="img" class="MathJax" jax="SVG" overflow="overflow" display="true" width="full" style="min-width: 30.167ex;"><svg style="vertical-align: -2.08ex; min-width: 30.167ex;" xmlns="http://www.w3.org/2000/svg" width="100%" height="5.292ex" role="presentation" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" data-mjx-viewBox="0 -1419.5 13334 2339"><defs role="presentation"><path role="presentation" id="MJX-1-NCM-I-1D465" d="M527 373C527 419 482 442 432 442C389 442 355 419 329 373C308 419 273 442 222 442C173 442 133 419 101 374C74 335 60 306 60 287C60 278 65 273 75 273C84 273 90 278 92 287C111 345 153 413 220 413C253 413 269 392 269 351C269 330 251 252 216 118C199 51 169 18 126 18C112 18 99 21 88 26C114 36 127 54 127 80C127 106 114 119 87 119C54 119 29 91 29 58C29 12 76-11 125-11C167-11 201 12 228 58C247 12 283-11 335-11C383-11 423 12 455 57C482 96 496 125 496 144C496 153 491 158 481 158C472 158 467 153 464 144C447 87 402 18 337 18C304 18 287 38 287 79C287 92 292 120 303 165L337 300C356 375 387 413 431 413C445 413 458 410 469 405C442 396 429 378 429 351C429 325 443 312 470 312C502 312 527 341 527 373Z" /><path role="presentation" id="MJX-1-NCM-N-3D" d="M698 367L80 367C64 367 56 359 56 344C56 329 64 321 80 321L698 321C714 321 722 329 722 344C722 356 711 367 698 367M698 179L80 179C64 179 56 171 56 156C56 141 64 133 80 133L698 133C714 133 722 141 722 156C722 169 711 179 698 179Z" /><path role="presentation" id="MJX-1-NCM-N-2212" d="M698 270L80 270C64 270 56 263 56 250C56 237 64 230 80 230L698 230C714 230 722 237 722 250C722 262 710 270 698 270Z" /><path role="presentation" id="MJX-1-NCM-I-1D44F" d="M281 445C245 445 209 428 174 394L243 679C241 688 238 694 226 694C193 694 120 685 107 684C92 682 84 675 84 660C84 650 93 645 112 645C131 645 157 646 157 632C157 628 152 608 143 571L63 249C52 207 47 173 47 148C47 62 93-11 175-11C240-11 297 22 347 89C392 151 415 216 415 283C415 370 364 445 281 445M279 415C318 415 337 385 337 326C337 299 331 263 319 218C297 133 268 75 233 44C213 27 194 19 175 19C134 19 114 51 114 115C114 137 119 170 129 214L151 304C154 319 159 330 165 338C204 389 242 415 279 415Z" /><path role="presentation" id="MJX-1-NCM-N-B1" d="M698-37L413-37L413 226L698 226C714 226 722 234 722 250C722 266 714 274 698 274L413 274L413 559C413 575 405 583 389 583C373 583 365 575 365 559L365 274L80 274C64 274 56 266 56 250C56 234 64 226 80 226L365 226L365-37L80-37C64-37 56-45 56-60C56-76 64-84 80-84L698-84C714-84 722-76 722-60C722-48 711-37 698-37Z" /><path role="presentation" id="MJX-1-NCM-N-221A" d="M847-2C851 7 853 13 853 16C853 32 845 40 829 40C820 40 813 36 809 27C666-259 595-403 595-405L595-406C595-413 527-558 390-843L217-461C212-450 207-445 201-445C198-445 192-448 184-454L86-528C77-535 73-540 73-545C73-555 78-560 87-560C90-560 95-557 103-551L151-516L345-943C350-954 357-960 367-960C379-960 387-955 392-946Z" /><path role="presentation" id="MJX-1-NCM-N-32" d="M237 666C186 666 143 648 106 612C69 576 50 534 50 483C50 449 75 424 106 424C136 424 161 450 161 480C161 513 137 536 105 536C102 536 100 536 98 535C117 584 161 627 224 627C306 627 352 556 352 470C352 403 318 331 250 255L62 43C49 28 50 29 50 0L421 0L450 180L417 180C409 129 402 100 396 91C391 86 361 84 306 84L139 84L236 179C304 243 390 312 419 365C439 400 449 435 449 470C449 588 357 666 237 666Z" /><path role="presentation" id="MJX-1-NCM-N-34" d="M353 677C344 677 336 672 330 663L28 199L28 163L289 163L289 81C289 63 285 51 278 46C271 41 252 39 219 39L194 39L194 0C223 2 269 3 331 3C393 3 439 2 468 0L468 39L443 39C410 39 391 41 384 46C377 51 373 63 373 81L373 163L471 163L471 202L373 202L373 660C373 670 366 677 353 677M295 553L295 202L67 202Z" /><path role="presentation" id="MJX-1-NCM-N-2062" d="" /><path role="presentation" id="MJX-1-NCM-I-1D44E" d="M498 144C498 153 493 158 482 158C474 158 468 151 465 137C445 58 421 18 394 18C377 18 368 32 368 60C368 73 372 97 381 132L438 357C443 376 445 387 445 392C445 412 434 422 412 422C391 422 377 410 370 387C349 424 319 442 281 442C216 442 159 409 109 343C63 281 40 217 40 150C40 63 91-11 175-11C218-11 260 12 300 58C311 20 345-11 392-11C461-11 482 70 498 144M341 374C350 353 355 339 355 330C355 326 354 321 353 314L304 122C301 111 294 99 285 87C248 41 212 18 177 18C138 18 118 48 118 107C118 131 124 167 136 215C157 300 187 357 224 388C244 405 263 413 282 413C309 413 329 400 341 374Z" /><path role="presentation" id="MJX-1-NCM-I-1D450" d="M328 325C328 300 341 287 368 287C404 287 427 318 427 354C427 410 368 442 308 442C239 442 176 412 122 353C68 294 41 229 41 159C41 61 106-11 204-11C257-11 304 2 345 27C379 48 404 69 420 90C427 99 430 106 430 109C430 120 425 126 414 126C409 126 404 122 398 114C365 70 324 42 277 30C246 22 223 18 206 18C149 18 121 53 121 122C121 184 150 274 174 317C198 361 249 413 308 413C346 413 372 402 386 381C355 378 328 358 328 325Z" /><path role="presentation" id="MJX-1-NCM-N-28" d="M318-248C327-248 332-243 332-234C332-231 330-227 327-223C275-183 233-117 202-26C175 53 161 131 161 208L161 292C161 369 175 447 202 526C233 617 275 683 327 723C330 726 332 730 332 734C332 743 327 748 318 748C317 748 314 747 311 745C251 699 201 631 160 540C121 453 101 371 101 292L101 208C101 129 121 47 160-40C201-131 251-199 311-245C314-247 317-248 318-248Z" /><path role="presentation" id="MJX-1-NCM-N-31" d="M269 666C228 624 168 603 89 603L89 564C141 564 184 572 217 588L217 82C217 64 213 52 204 47C195 42 170 39 130 39L95 39L95 0C120 2 174 3 257 3C340 3 394 2 419 0L419 39L384 39C343 39 318 42 310 47C302 52 297 64 297 82L297 636C297 660 295 666 269 666Z" /><path role="presentation" id="MJX-1-NCM-N-29" d="M78-245C138-199 188-131 229-40C268 47 288 129 288 208L288 292C288 371 268 453 229 540C188 631 138 699 78 745C75 747 72 748 71 748C62 748 57 743 57 734C57 730 59 726 62 723C114 683 156 617 187 526C214 447 228 369 228 292L228 208C228 131 214 53 187-26C156-117 114-183 62-223C59-227 57-231 57-234C57-243 62-248 71-248C72-248 75-247 78-245Z" /></defs><g role="presentation" stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(0.0181,-0.0181) translate(0, -1419.5)"><g role="presentation"><g role="presentation" transform="translate(2078,0) translate(-2078,0)"><g role="presentation" transform="translate(0 1419.5) matrix(1 0 0 -1 0 0) scale(55.25)"><svg role="presentation" data-table="true" preserveAspectRatio="xMidYMid" viewBox="4589 -1419.5 1 2339"><g role="presentation" transform="matrix(1 0 0 -1 0 0)"><g data-owns="29 4" data-braillelabel="⠭⠀⠨⠅⠀⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼⠀⠀⠀⠷⠂⠾" data-label="1st Row with Label left parenthesis 1 right parenthesis EndLabel x equals StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction" aria-hidden="true" role="presentation" data-owns-id="31" transform="translate(0,-222.5)"><g role="presentation"><g data-owns="5 6 28" data-braillelabel="⠭⠀⠨⠅⠀⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼" data-label="x equals StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction" aria-hidden="true" role="presentation" data-owns-id="29"><g data-braillelabel="⠭" data-label="x" aria-hidden="true" role="presentation" data-owns-id="5"><use role="presentation" xlink:href="#MJX-1-NCM-I-1D465" /></g><g data-braillelabel="⠨⠅" data-label="equals" aria-hidden="true" role="presentation" data-owns-id="6" transform="translate(849.8,0)"><use role="presentation" xlink:href="#MJX-1-NCM-N-3D" /></g><g role="presentation" data-mjx-texclass="ORD" transform="translate(1905.6,0)"><g data-owns="23 27" data-braillelabel="⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼" data-label="StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction" aria-hidden="true" role="presentation" data-owns-id="28"><g data-owns="22 9 21" data-braillelabel="⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻" data-label="Numerator negative b plus or minus StartRoot b squared minus 4 a c EndRoot" aria-hidden="true" role="presentation" data-owns-id="23" transform="translate(220,676)"><g data-owns="7 8" data-braillelabel="⠤⠃" data-label="negative b" aria-hidden="true" role="presentation" data-owns-id="22"><g data-braillelabel="⠤" data-label="minus" aria-hidden="true" role="presentation" data-owns-id="7"><use role="presentation" xlink:href="#MJX-1-NCM-N-2212" /></g><g data-braillelabel="⠃" data-label="b" aria-hidden="true" role="presentation" data-owns-id="8" transform="translate(778,0)"><use role="presentation" xlink:href="#MJX-1-NCM-I-1D44F" /></g></g><g data-braillelabel="⠬⠤" data-label="plus or minus" aria-hidden="true" role="presentation" data-owns-id="9" transform="translate(1429.2,0)"><use role="presentation" xlink:href="#MJX-1-NCM-N-B1" /></g><g data-owns="20" data-braillelabel="⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻" data-label="StartRoot b squared minus 4 a c EndRoot" aria-hidden="true" role="presentation" data-owns-id="21" transform="translate(2429.4,0)"><g role="presentation" transform="translate(0,866)"><use role="presentation" xlink:href="#MJX-1-NCM-N-221A" /></g><g role="presentation" transform="translate(853,0)"><g data-owns="12 13 19" data-braillelabel="⠃⠘⠆⠐⠤⠲⠁⠉" data-label="Radicand b squared minus 4 a c" aria-hidden="true" role="presentation" data-owns-id="20"><g data-owns="10 11" data-braillelabel="⠃⠘⠆⠐" data-label="b squared" aria-hidden="true" role="presentation" data-owns-id="12"><g data-braillelabel="⠃" data-label="Base b" aria-hidden="true" role="presentation" data-owns-id="10"><use role="presentation" xlink:href="#MJX-1-NCM-I-1D44F" /></g><g data-braillelabel="⠆" data-label="Exponent 2" aria-hidden="true" role="presentation" data-owns-id="11" transform="translate(462,289) scale(0.707)"><use role="presentation" xlink:href="#MJX-1-NCM-N-32" /></g></g><g data-braillelabel="⠤" data-label="minus" aria-hidden="true" role="presentation" data-owns-id="13" transform="translate(1087.8,0)"><use role="presentation" xlink:href="#MJX-1-NCM-N-2212" /></g><g data-owns="14 17 15 18 16" data-braillelabel="⠲⠁⠉" data-label="4 a c" aria-hidden="true" role="presentation" data-owns-id="19" transform="translate(2088,0)"><g data-braillelabel="⠲" data-label="4" aria-hidden="true" role="presentation" data-owns-id="14"><use role="presentation" xlink:href="#MJX-1-NCM-N-34" /></g><g data-braillelabel="⠈⠡" data-label="times" aria-hidden="true" role="presentation" data-owns-id="17" transform="translate(500,0)"><use role="presentation" xlink:href="#MJX-1-NCM-N-2062" /></g><g data-braillelabel="⠁" data-label="a" aria-hidden="true" role="presentation" data-owns-id="15" transform="translate(500,0)"><use role="presentation" xlink:href="#MJX-1-NCM-I-1D44E" /></g><g data-braillelabel="⠈⠡" data-label="times" aria-hidden="true" role="presentation" data-owns-id="18" transform="translate(1029,0)"><use role="presentation" xlink:href="#MJX-1-NCM-N-2062" /></g><g data-braillelabel="⠉" data-label="c" aria-hidden="true" role="presentation" data-owns-id="16" transform="translate(1029,0)"><use role="presentation" xlink:href="#MJX-1-NCM-I-1D450" /></g></g></g></g><rect role="presentation" width="3550" height="60" x="853" y="846" /></g></g><g data-owns="24 26 25" data-braillelabel="⠆⠁" data-label="Denominator 2 a" aria-hidden="true" role="presentation" data-owns-id="27" transform="translate(3121.7,-686)"><g data-braillelabel="⠆" data-label="2" aria-hidden="true" role="presentation" data-owns-id="24"><use role="presentation" xlink:href="#MJX-1-NCM-N-32" /></g><g data-braillelabel="⠈⠡" data-label="times" aria-hidden="true" role="presentation" data-owns-id="26" transform="translate(500,0)"><use role="presentation" xlink:href="#MJX-1-NCM-N-2062" /></g><g data-braillelabel="⠁" data-label="a" aria-hidden="true" role="presentation" data-owns-id="25" transform="translate(500,0)"><use role="presentation" xlink:href="#MJX-1-NCM-I-1D44E" /></g></g><rect role="presentation" width="7032.4" height="60" x="120" y="220" /></g></g></g></g></g></g></svg><svg role="presentation" data-labels="true" preserveAspectRatio="xMaxYMid" viewBox="1278 -1419.5 1 2339"><g role="presentation" data-labels="true" transform="matrix(1 0 0 -1 0 0)"><g data-owns="3" data-braillelabel="⠷⠂⠾" data-label="Label left parenthesis 1 right parenthesis" aria-hidden="true" role="presentation" data-owns-id="4" id="mjx-eqn:1" transform="translate(0,525.5)"><text role="presentation" data-id-align="true" /><g role="presentation" data-idbox="true" transform="translate(0,-748)"><g data-owns="0 1 2" data-braillelabel="⠷⠂⠾" data-label="left parenthesis 1 right parenthesis" aria-hidden="true" role="presentation" data-owns-id="3"><g data-braillelabel="⠷" data-label="left parenthesis" aria-hidden="true" role="presentation" data-owns-id="0"><use role="presentation" xlink:href="#MJX-1-NCM-N-28" /></g><g data-braillelabel="⠂" data-label="1" aria-hidden="true" role="presentation" data-owns-id="1" transform="translate(389,0)"><use role="presentation" xlink:href="#MJX-1-NCM-N-31" /></g><g data-braillelabel="⠾" data-label="right parenthesis" aria-hidden="true" role="presentation" data-owns-id="2" transform="translate(889,0)"><use role="presentation" xlink:href="#MJX-1-NCM-N-29" /></g></g></g></g></g></svg></g></g></g></g></svg></mjx-container>
 
-mjx-container [space="1"] {
-  margin-left: .111em;
-}
-
-mjx-container [space="2"] {
-  margin-left: .167em;
-}
-
-mjx-container [space="3"] {
-  margin-left: .222em;
-}
-
-mjx-container [space="4"] {
-  margin-left: .278em;
-}
-
-mjx-container [space="5"] {
-  margin-left: .333em;
-}
-
-mjx-container [rspace="1"] {
-  margin-right: .111em;
-}
-
-mjx-container [rspace="2"] {
-  margin-right: .167em;
-}
-
-mjx-container [rspace="3"] {
-  margin-right: .222em;
-}
-
-mjx-container [rspace="4"] {
-  margin-right: .278em;
-}
-
-mjx-container [rspace="5"] {
-  margin-right: .333em;
-}
-
-mjx-container [size="s"] {
-  font-size: 70.7%;
-}
-
-mjx-container [size="ss"] {
-  font-size: 50%;
-}
-
-mjx-container [size="Tn"] {
-  font-size: 60%;
-}
-
-mjx-container [size="sm"] {
-  font-size: 85%;
-}
-
-mjx-container [size="lg"] {
-  font-size: 120%;
-}
-
-mjx-container [size="Lg"] {
-  font-size: 144%;
-}
-
-mjx-container [size="LG"] {
-  font-size: 173%;
-}
-
-mjx-container [size="hg"] {
-  font-size: 207%;
-}
-
-mjx-container [size="HG"] {
-  font-size: 249%;
-}
-
-mjx-container [width="full"] {
-  width: 100%;
-}
-
-mjx-box {
-  display: inline-block;
-}
-
-mjx-block {
-  display: block;
-}
-
-mjx-itable {
-  display: inline-table;
-}
-
-mjx-row {
-  display: table-row;
-}
-
-mjx-row > * {
-  display: table-cell;
-}
-
-mjx-mtext {
-  display: inline-block;
-  text-align: left;
-}
-
-mjx-mstyle {
-  display: inline-block;
-}
-
-mjx-merror {
-  display: inline-block;
-  color: red;
-  background-color: yellow;
-}
-
-mjx-mphantom {
-  visibility: hidden;
-}
-
-_::-webkit-full-page-media, _:future, :root mjx-container {
-  will-change: opacity;
-}
-
-mjx-math {
-  display: inline-block;
-  text-align: left;
-  line-height: 0;
-  text-indent: 0;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 100%;
-  font-size-adjust: none;
-  letter-spacing: normal;
-  word-wrap: normal;
-  word-spacing: normal;
-  white-space: nowrap;
-  direction: ltr;
-  padding: 1px 0;
-}
-
-mjx-container[jax="CHTML"][display="true"] {
-  display: block;
-  text-align: center;
-  margin: 1em 0;
-}
-
-mjx-container[jax="CHTML"][display="true"][width="full"] {
-  display: flex;
-}
-
-mjx-container[jax="CHTML"][display="true"] mjx-math {
-  padding: 0;
-}
-
-mjx-container[jax="CHTML"][justify="left"] {
-  text-align: left;
-}
-
-mjx-container[jax="CHTML"][justify="right"] {
-  text-align: right;
-}
-
-mjx-mtable {
-  display: inline-block;
-  text-align: center;
-  vertical-align: .25em;
-  position: relative;
-  box-sizing: border-box;
-  border-spacing: 0;
-  border-collapse: collapse;
-}
-
-mjx-mstyle[size="s"] mjx-mtable {
-  vertical-align: .354em;
-}
-
-mjx-labels {
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-
-mjx-table {
-  display: inline-block;
-  vertical-align: -.5ex;
-  box-sizing: border-box;
-}
-
-mjx-table > mjx-itable {
-  vertical-align: middle;
-  text-align: left;
-  box-sizing: border-box;
-}
-
-mjx-labels > mjx-itable {
-  position: absolute;
-  top: 0;
-}
-
-mjx-mtable[justify="left"] {
-  text-align: left;
-}
-
-mjx-mtable[justify="right"] {
-  text-align: right;
-}
-
-mjx-mtable[justify="left"][side="left"] {
-  padding-right: 0 ! important;
-}
-
-mjx-mtable[justify="left"][side="right"] {
-  padding-left: 0 ! important;
-}
-
-mjx-mtable[justify="right"][side="left"] {
-  padding-right: 0 ! important;
-}
-
-mjx-mtable[justify="right"][side="right"] {
-  padding-left: 0 ! important;
-}
-
-mjx-mtable[align] {
-  vertical-align: baseline;
-}
-
-mjx-mtable[align="top"] > mjx-table {
-  vertical-align: top;
-}
-
-mjx-mtable[align="bottom"] > mjx-table {
-  vertical-align: bottom;
-}
-
-mjx-mtable[side="right"] mjx-labels {
-  min-width: 100%;
-}
-
-mjx-mlabeledtr {
-  display: table-row;
-  text-align: left;
-}
-
-mjx-mlabeledtr[rowalign="top"] > mjx-mtd {
-  vertical-align: top;
-}
-
-mjx-mlabeledtr[rowalign="center"] > mjx-mtd {
-  vertical-align: middle;
-}
-
-mjx-mlabeledtr[rowalign="bottom"] > mjx-mtd {
-  vertical-align: bottom;
-}
-
-mjx-mlabeledtr[rowalign="baseline"] > mjx-mtd {
-  vertical-align: baseline;
-}
-
-mjx-mlabeledtr[rowalign="axis"] > mjx-mtd {
-  vertical-align: .25em;
-}
-
-mjx-mtr {
-  display: table-row;
-  text-align: left;
-}
-
-mjx-mtr[rowalign="top"] > mjx-mtd {
-  vertical-align: top;
-}
-
-mjx-mtr[rowalign="center"] > mjx-mtd {
-  vertical-align: middle;
-}
-
-mjx-mtr[rowalign="bottom"] > mjx-mtd {
-  vertical-align: bottom;
-}
-
-mjx-mtr[rowalign="baseline"] > mjx-mtd {
-  vertical-align: baseline;
-}
-
-mjx-mtr[rowalign="axis"] > mjx-mtd {
-  vertical-align: .25em;
-}
-
-mjx-mtd {
-  display: table-cell;
-  text-align: center;
-  padding: .215em .4em;
-}
-
-mjx-mtd:first-child {
-  padding-left: 0;
-}
-
-mjx-mtd:last-child {
-  padding-right: 0;
-}
-
-mjx-mtable > * > mjx-itable > *:first-child > mjx-mtd {
-  padding-top: 0;
-}
-
-mjx-mtable > * > mjx-itable > *:last-child > mjx-mtd {
-  padding-bottom: 0;
-}
-
-mjx-tstrut {
-  display: inline-block;
-  height: 1em;
-  vertical-align: -.25em;
-}
-
-mjx-labels[align="left"] > mjx-mtr > mjx-mtd {
-  text-align: left;
-}
-
-mjx-labels[align="right"] > mjx-mtr > mjx-mtd {
-  text-align: right;
-}
-
-mjx-mtd[extra] {
-  padding: 0;
-}
-
-mjx-mtd[rowalign="top"] {
-  vertical-align: top;
-}
-
-mjx-mtd[rowalign="center"] {
-  vertical-align: middle;
-}
-
-mjx-mtd[rowalign="bottom"] {
-  vertical-align: bottom;
-}
-
-mjx-mtd[rowalign="baseline"] {
-  vertical-align: baseline;
-}
-
-mjx-mtd[rowalign="axis"] {
-  vertical-align: .25em;
-}
-
-mjx-c {
-  display: inline-block;
-}
-
-mjx-utext {
-  display: inline-block;
-  padding: .75em 0 .2em 0;
-}
-
-mjx-mrow {
-  display: inline-block;
-  text-align: left;
-}
-
-mjx-mi {
-  display: inline-block;
-  text-align: left;
-}
-
-mjx-mo {
-  display: inline-block;
-  text-align: left;
-}
-
-mjx-stretchy-h {
-  display: inline-table;
-  width: 100%;
-}
-
-mjx-stretchy-h > * {
-  display: table-cell;
-  width: 0;
-}
-
-mjx-stretchy-h > * > mjx-c {
-  display: inline-block;
-  transform: scalex(1.0000001);
-}
-
-mjx-stretchy-h > * > mjx-c::before {
-  display: inline-block;
-  width: initial;
-}
-
-mjx-stretchy-h > mjx-ext {
-  /* IE */ overflow: hidden;
-  /* others */ overflow: clip visible;
-  width: 100%;
-}
-
-mjx-stretchy-h > mjx-ext > mjx-c::before {
-  transform: scalex(500);
-}
-
-mjx-stretchy-h > mjx-ext > mjx-c {
-  width: 0;
-}
-
-mjx-stretchy-h > mjx-beg > mjx-c {
-  margin-right: -.1em;
-}
-
-mjx-stretchy-h > mjx-end > mjx-c {
-  margin-left: -.1em;
-}
-
-mjx-stretchy-v {
-  display: inline-block;
-}
-
-mjx-stretchy-v > * {
-  display: block;
-}
-
-mjx-stretchy-v > mjx-beg {
-  height: 0;
-}
-
-mjx-stretchy-v > mjx-end > mjx-c {
-  display: block;
-}
-
-mjx-stretchy-v > * > mjx-c {
-  transform: scaley(1.0000001);
-  transform-origin: left center;
-  overflow: hidden;
-}
-
-mjx-stretchy-v > mjx-ext {
-  display: block;
-  height: 100%;
-  box-sizing: border-box;
-  border: 0px solid transparent;
-  /* IE */ overflow: hidden;
-  /* others */ overflow: visible clip;
-}
-
-mjx-stretchy-v > mjx-ext > mjx-c::before {
-  width: initial;
-  box-sizing: border-box;
-}
-
-mjx-stretchy-v > mjx-ext > mjx-c {
-  transform: scaleY(500) translateY(.075em);
-  overflow: visible;
-}
-
-mjx-mark {
-  display: inline-block;
-  height: 0px;
-}
-
-mjx-TeXAtom {
-  display: inline-block;
-  text-align: left;
-}
-
-mjx-mfrac {
-  display: inline-block;
-  text-align: left;
-}
-
-mjx-frac {
-  display: inline-block;
-  vertical-align: 0.17em;
-  padding: 0 .22em;
-}
-
-mjx-frac[type="d"] {
-  vertical-align: .04em;
-}
-
-mjx-frac[delims] {
-  padding: 0 .1em;
-}
-
-mjx-frac[atop] {
-  padding: 0 .12em;
-}
-
-mjx-frac[atop][delims] {
-  padding: 0;
-}
-
-mjx-dtable {
-  display: inline-table;
-  width: 100%;
-}
-
-mjx-dtable > * {
-  font-size: 2000%;
-}
-
-mjx-dbox {
-  display: block;
-  font-size: 5%;
-}
-
-mjx-num {
-  display: block;
-  text-align: center;
-}
-
-mjx-den {
-  display: block;
-  text-align: center;
-}
-
-mjx-mfrac[bevelled] > mjx-num {
-  display: inline-block;
-}
-
-mjx-mfrac[bevelled] > mjx-den {
-  display: inline-block;
-}
-
-mjx-den[align="right"], mjx-num[align="right"] {
-  text-align: right;
-}
-
-mjx-den[align="left"], mjx-num[align="left"] {
-  text-align: left;
-}
-
-mjx-nstrut {
-  display: inline-block;
-  height: .054em;
-  width: 0;
-  vertical-align: -.054em;
-}
-
-mjx-nstrut[type="d"] {
-  height: .217em;
-  vertical-align: -.217em;
-}
-
-mjx-dstrut {
-  display: inline-block;
-  height: .505em;
-  width: 0;
-}
-
-mjx-dstrut[type="d"] {
-  height: .726em;
-}
-
-mjx-line {
-  display: block;
-  box-sizing: border-box;
-  min-height: 1px;
-  height: .06em;
-  border-top: .06em solid;
-  margin: .06em -.1em;
-  overflow: hidden;
-}
-
-mjx-line[type="d"] {
-  margin: .18em -.1em;
-}
-
-mjx-msqrt {
-  display: inline-block;
-  text-align: left;
-}
-
-mjx-root {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-mjx-surd {
-  display: inline-block;
-  vertical-align: top;
-}
-
-mjx-sqrt {
-  display: inline-block;
-  padding-top: .07em;
-}
-
-mjx-sqrt > mjx-box {
-  border-top: .07em solid;
-}
-
-mjx-sqrt.mjx-tall > mjx-box {
-  padding-left: .3em;
-  margin-left: -.3em;
-}
-
-mjx-msup {
-  display: inline-block;
-  text-align: left;
-}
-
-mjx-mn {
-  display: inline-block;
-  text-align: left;
-}
-
-mjx-c::before {
-  display: block;
-  width: 0;
-}
-
-.MJX-TEX {
-  font-family: MJXZERO, MJXTEX;
-}
-
-.TEX-B {
-  font-family: MJXZERO, MJXTEX-B;
-}
-
-.TEX-I {
-  font-family: MJXZERO, MJXTEX-I;
-}
-
-.TEX-MI {
-  font-family: MJXZERO, MJXTEX-MI;
-}
-
-.TEX-BI {
-  font-family: MJXZERO, MJXTEX-BI;
-}
-
-.TEX-S1 {
-  font-family: MJXZERO, MJXTEX-S1;
-}
-
-.TEX-S2 {
-  font-family: MJXZERO, MJXTEX-S2;
-}
-
-.TEX-S3 {
-  font-family: MJXZERO, MJXTEX-S3;
-}
-
-.TEX-S4 {
-  font-family: MJXZERO, MJXTEX-S4;
-}
-
-.TEX-A {
-  font-family: MJXZERO, MJXTEX-A;
-}
-
-.TEX-C {
-  font-family: MJXZERO, MJXTEX-C;
-}
-
-.TEX-CB {
-  font-family: MJXZERO, MJXTEX-CB;
-}
-
-.TEX-FR {
-  font-family: MJXZERO, MJXTEX-FR;
-}
-
-.TEX-FRB {
-  font-family: MJXZERO, MJXTEX-FRB;
-}
-
-.TEX-SS {
-  font-family: MJXZERO, MJXTEX-SS;
-}
-
-.TEX-SSB {
-  font-family: MJXZERO, MJXTEX-SSB;
-}
-
-.TEX-SSI {
-  font-family: MJXZERO, MJXTEX-SSI;
-}
-
-.TEX-SC {
-  font-family: MJXZERO, MJXTEX-SC;
-}
-
-.TEX-T {
-  font-family: MJXZERO, MJXTEX-T;
-}
-
-.TEX-V {
-  font-family: MJXZERO, MJXTEX-V;
-}
-
-.TEX-VB {
-  font-family: MJXZERO, MJXTEX-VB;
-}
-
-mjx-stretchy-v mjx-c, mjx-stretchy-h mjx-c {
-  font-family: MJXZERO, MJXTEX-S1, MJXTEX-S4, MJXTEX, MJXTEX-A ! important;
-}
-
-@font-face /* 0 */ {
-  font-family: MJXZERO;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Zero.woff") format("woff");
-}
-
-@font-face /* 1 */ {
-  font-family: MJXTEX;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff");
-}
-
-@font-face /* 2 */ {
-  font-family: MJXTEX-B;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff") format("woff");
-}
-
-@font-face /* 3 */ {
-  font-family: MJXTEX-I;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff");
-}
-
-@font-face /* 4 */ {
-  font-family: MJXTEX-MI;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff") format("woff");
-}
-
-@font-face /* 5 */ {
-  font-family: MJXTEX-BI;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-BoldItalic.woff") format("woff");
-}
-
-@font-face /* 6 */ {
-  font-family: MJXTEX-S1;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff") format("woff");
-}
-
-@font-face /* 7 */ {
-  font-family: MJXTEX-S2;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff") format("woff");
-}
-
-@font-face /* 8 */ {
-  font-family: MJXTEX-S3;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff") format("woff");
-}
-
-@font-face /* 9 */ {
-  font-family: MJXTEX-S4;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff") format("woff");
-}
-
-@font-face /* 10 */ {
-  font-family: MJXTEX-A;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff") format("woff");
-}
-
-@font-face /* 11 */ {
-  font-family: MJXTEX-C;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff") format("woff");
-}
-
-@font-face /* 12 */ {
-  font-family: MJXTEX-CB;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff") format("woff");
-}
-
-@font-face /* 13 */ {
-  font-family: MJXTEX-FR;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Regular.woff") format("woff");
-}
-
-@font-face /* 14 */ {
-  font-family: MJXTEX-FRB;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Bold.woff") format("woff");
-}
-
-@font-face /* 15 */ {
-  font-family: MJXTEX-SS;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Regular.woff") format("woff");
-}
-
-@font-face /* 16 */ {
-  font-family: MJXTEX-SSB;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Bold.woff") format("woff");
-}
-
-@font-face /* 17 */ {
-  font-family: MJXTEX-SSI;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Italic.woff") format("woff");
-}
-
-@font-face /* 18 */ {
-  font-family: MJXTEX-SC;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Script-Regular.woff") format("woff");
-}
-
-@font-face /* 19 */ {
-  font-family: MJXTEX-T;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Typewriter-Regular.woff") format("woff");
-}
-
-@font-face /* 20 */ {
-  font-family: MJXTEX-V;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Vector-Regular.woff") format("woff");
-}
-
-@font-face /* 21 */ {
-  font-family: MJXTEX-VB;
-  src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Vector-Bold.woff") format("woff");
-}
-
-mjx-c.mjx-c28::before {
-  padding: 0.75em 0.389em 0.25em 0;
-  content: "(";
-}
-
-mjx-c.mjx-c31::before {
-  padding: 0.666em 0.5em 0 0;
-  content: "1";
-}
-
-mjx-c.mjx-c29::before {
-  padding: 0.75em 0.389em 0.25em 0;
-  content: ")";
-}
-
-mjx-c.mjx-c1D465.TEX-I::before {
-  padding: 0.442em 0.572em 0.011em 0;
-  content: "x";
-}
-
-mjx-c.mjx-c3D::before {
-  padding: 0.583em 0.778em 0.082em 0;
-  content: "=";
-}
-
-mjx-c.mjx-c2212::before {
-  padding: 0.583em 0.778em 0.082em 0;
-  content: "\2212";
-}
-
-mjx-c.mjx-c1D44F.TEX-I::before {
-  padding: 0.694em 0.429em 0.011em 0;
-  content: "b";
-}
-
-mjx-c.mjx-cB1::before {
-  padding: 0.666em 0.778em 0 0;
-  content: "\B1";
-}
-
-mjx-c.mjx-c221A::before {
-  padding: 0.8em 0.853em 0.2em 0;
-  content: "\221A";
-}
-
-mjx-c.mjx-c32::before {
-  padding: 0.666em 0.5em 0 0;
-  content: "2";
-}
-
-mjx-c.mjx-c34::before {
-  padding: 0.677em 0.5em 0 0;
-  content: "4";
-}
-
-mjx-c.mjx-c2062::before {
-  padding: 0 0 0 0;
-  content: "";
-}
-
-mjx-c.mjx-c1D44E.TEX-I::before {
-  padding: 0.441em 0.529em 0.01em 0;
-  content: "a";
-}
-
-mjx-c.mjx-c1D450.TEX-I::before {
-  padding: 0.442em 0.433em 0.011em 0;
-  content: "c";
-}
-
-mjx-container[jax="SVG"] {
-  direction: ltr;
-}
-
-mjx-container[jax="SVG"] > svg {
-  overflow: visible;
-  min-height: 1px;
-  min-width: 1px;
-}
-
-mjx-container[jax="SVG"] > svg a {
-  fill: blue;
-  stroke: blue;
-}
-
-mjx-container[jax="SVG"][display="true"] {
-  display: block;
-  text-align: center;
-  margin: 1em 0;
-}
-
-mjx-container[jax="SVG"][display="true"][width="full"] {
-  display: flex;
-}
-
-mjx-container[jax="SVG"][justify="left"] {
-  text-align: left;
-}
-
-mjx-container[jax="SVG"][justify="right"] {
-  text-align: right;
-}
-
-g[data-mml-node="merror"] > g {
-  fill: red;
-  stroke: red;
-}
-
-g[data-mml-node="merror"] > rect[data-background] {
-  fill: yellow;
-  stroke: none;
-}
-
-g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line] {
-  stroke-width: 70px;
-  fill: none;
-}
-
-g[data-mml-node="mtable"] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
-  stroke-width: 70px;
-  fill: none;
-}
-
-g[data-mml-node="mtable"] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
-  stroke-dasharray: 140;
-}
-
-g[data-mml-node="mtable"] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
-  stroke-linecap: round;
-  stroke-dasharray: 0,140;
-}
-
-g[data-mml-node="mtable"] > g > svg {
-  overflow: visible;
-}
-
-[jax="SVG"] mjx-tool {
-  display: inline-block;
-  position: relative;
-  width: 0;
-  height: 0;
-}
-
-[jax="SVG"] mjx-tool > mjx-tip {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-mjx-tool > mjx-tip {
-  display: inline-block;
-  padding: .2em;
-  border: 1px solid #888;
-  font-size: 70%;
-  background-color: #F8F8F8;
-  color: black;
-  box-shadow: 2px 2px 5px #AAAAAA;
-}
-
-g[data-mml-node="maction"][data-toggle] {
-  cursor: pointer;
-}
-
-mjx-status {
-  display: block;
-  position: fixed;
-  left: 1em;
-  bottom: 1em;
-  min-width: 25%;
-  padding: .2em .4em;
-  border: 1px solid #888;
-  font-size: 90%;
-  background-color: #F8F8F8;
-  color: black;
-}
-
-foreignObject[data-mjx-xml] {
-  font-family: initial;
-  line-height: normal;
-  overflow: visible;
-}
-
-mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
-  stroke-width: 3;
-}
-</style>
-    <mjx-container class="MathJax" jax="CHTML" display="true" width="full" style="min-width: 13.334em;" role="tree" data-treewalker data-owns="28" aria-label="StartLayout 1st Row  with Label left parenthesis 1 right parenthesis EndLabel x equals StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction EndLayout" aria-braillelabel="⠭⠀⠨⠅⠀⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼⠀⠀⠀⠷⠂⠾" aria-level="1"><mjx-math width="full" display="true" class="MJX-TEX" role="presentation"><mjx-mtable width="full" style="min-width: 13.334em;" side="left" data-owns-id="29" role="presentation"><mjx-table style="width: auto; min-width: 9.178em; margin: 0px 2.078em;" role="presentation"><mjx-itable width="full" role="presentation"><mjx-mlabeledtr data-owns-id="28" aria-level="2" aria-posinset="1" aria-setsize="1" aria-label="1st Row with Label left parenthesis 1 right parenthesis EndLabel x equals StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction" aria-braillelabel="⠭⠀⠨⠅⠀⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼⠀⠀⠀⠷⠂⠾" role="treeitem" data-owns="1 26"><mjx-mtd role="presentation"><mjx-mrow data-owns-id="26" aria-level="3" aria-posinset="2" aria-setsize="2" aria-label="x equals StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction" aria-braillelabel="⠭⠀⠨⠅⠀⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼" role="treeitem" data-owns="2 3 25"><mjx-mi class="mjx-i" data-owns-id="2" aria-level="4" aria-posinset="1" aria-setsize="3" aria-label="x" aria-braillelabel="⠭" role="treeitem"><mjx-c class="mjx-c1D465 TEX-I" role="presentation"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4" data-owns-id="3" aria-level="4" aria-posinset="2" aria-setsize="3" aria-label="equals" aria-braillelabel="⠨⠅" role="treeitem"><mjx-c class="mjx-c3D" role="presentation"></mjx-c></mjx-mo><mjx-texatom space="4" texclass="ORD" role="presentation"><mjx-mfrac data-owns-id="25" aria-level="4" aria-posinset="3" aria-setsize="3" aria-label="StartFraction negative b plus or minus StartRoot b squared minus 4 a c EndRoot Over 2 a EndFraction" aria-braillelabel="⠹⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻⠌⠆⠁⠼" role="treeitem" data-owns="20 24"><mjx-frac type="d" role="presentation"><mjx-num role="presentation"><mjx-nstrut type="d" role="presentation"></mjx-nstrut><mjx-mrow data-owns-id="20" aria-level="5" aria-posinset="1" aria-setsize="2" aria-label="Numerator negative b plus or minus StartRoot b squared minus 4 a c EndRoot" aria-braillelabel="⠤⠃⠬⠤⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻" role="treeitem" data-owns="19 6 18"><mjx-mrow data-owns-id="19" aria-level="6" aria-posinset="1" aria-setsize="3" aria-label="negative b" aria-braillelabel="⠤⠃" role="treeitem" data-owns="4 5"><mjx-mo class="mjx-n" data-owns-id="4" aria-level="7" aria-posinset="1" aria-setsize="2" aria-label="minus" aria-braillelabel="⠤" role="treeitem"><mjx-c class="mjx-c2212" role="presentation"></mjx-c></mjx-mo><mjx-mi class="mjx-i" data-owns-id="5" aria-level="7" aria-posinset="2" aria-setsize="2" aria-label="b" aria-braillelabel="⠃" role="treeitem"><mjx-c class="mjx-c1D44F TEX-I" role="presentation"></mjx-c></mjx-mi></mjx-mrow><mjx-mo class="mjx-n" space="3" data-owns-id="6" aria-level="6" aria-posinset="2" aria-setsize="3" aria-label="plus or minus" aria-braillelabel="⠬⠤" role="treeitem"><mjx-c class="mjx-cB1" role="presentation"></mjx-c></mjx-mo><mjx-msqrt space="3" data-owns-id="18" aria-level="6" aria-posinset="3" aria-setsize="3" aria-label="StartRoot b squared minus 4 a c EndRoot" aria-braillelabel="⠜⠃⠘⠆⠐⠤⠲⠁⠉⠻" role="treeitem" data-owns="17"><mjx-sqrt role="presentation"><mjx-surd role="presentation"><mjx-mo class="mjx-n" role="presentation"><mjx-c class="mjx-c221A" role="presentation"></mjx-c></mjx-mo></mjx-surd><mjx-box style="padding-top: 0.087em;" role="presentation"><mjx-mrow data-owns-id="17" aria-level="7" aria-posinset="1" aria-setsize="1" aria-label="Radicand b squared minus 4 a c" aria-braillelabel="⠃⠘⠆⠐⠤⠲⠁⠉" role="treeitem" data-owns="9 10 16"><mjx-msup data-owns-id="9" aria-level="8" aria-posinset="1" aria-setsize="3" aria-label="b squared" aria-braillelabel="⠃⠘⠆⠐" role="treeitem" data-owns="7 8"><mjx-mi class="mjx-i" data-owns-id="7" aria-level="9" aria-posinset="1" aria-setsize="2" aria-label="Base b" aria-braillelabel="⠃" role="treeitem"><mjx-c class="mjx-c1D44F TEX-I" role="presentation"></mjx-c></mjx-mi><mjx-script style="vertical-align: 0.289em;" role="presentation"><mjx-mn class="mjx-n" size="s" data-owns-id="8" aria-level="9" aria-posinset="2" aria-setsize="2" aria-label="Exponent 2" aria-braillelabel="⠆" role="treeitem"><mjx-c class="mjx-c32" role="presentation"></mjx-c></mjx-mn></mjx-script></mjx-msup><mjx-mo class="mjx-n" space="3" data-owns-id="10" aria-level="8" aria-posinset="2" aria-setsize="3" aria-label="minus" aria-braillelabel="⠤" role="treeitem"><mjx-c class="mjx-c2212" role="presentation"></mjx-c></mjx-mo><mjx-mrow space="3" data-owns-id="16" aria-level="8" aria-posinset="3" aria-setsize="3" aria-label="4 a c" aria-braillelabel="⠲⠁⠉" role="treeitem" data-owns="11 14 12 15 13"><mjx-mn class="mjx-n" data-owns-id="11" aria-level="9" aria-posinset="1" aria-setsize="5" aria-label="4" aria-braillelabel="⠲" role="treeitem"><mjx-c class="mjx-c34" role="presentation"></mjx-c></mjx-mn><mjx-mo class="mjx-n" data-owns-id="14" aria-level="9" aria-posinset="2" aria-setsize="5" aria-label="times" aria-braillelabel="⠈⠡" role="treeitem"><mjx-c class="mjx-c2062" role="presentation"></mjx-c></mjx-mo><mjx-mi class="mjx-i" data-owns-id="12" aria-level="9" aria-posinset="3" aria-setsize="5" aria-label="a" aria-braillelabel="⠁" role="treeitem"><mjx-c class="mjx-c1D44E TEX-I" role="presentation"></mjx-c></mjx-mi><mjx-mo class="mjx-n" data-owns-id="15" aria-level="9" aria-posinset="4" aria-setsize="5" aria-label="times" aria-braillelabel="⠈⠡" role="treeitem"><mjx-c class="mjx-c2062" role="presentation"></mjx-c></mjx-mo><mjx-mi class="mjx-i" data-owns-id="13" aria-level="9" aria-posinset="5" aria-setsize="5" aria-label="c" aria-braillelabel="⠉" role="treeitem"><mjx-c class="mjx-c1D450 TEX-I" role="presentation"></mjx-c></mjx-mi></mjx-mrow></mjx-mrow></mjx-box></mjx-sqrt></mjx-msqrt></mjx-mrow></mjx-num><mjx-dbox role="presentation"><mjx-dtable role="presentation"><mjx-line type="d" role="presentation"></mjx-line><mjx-row role="presentation"><mjx-den role="presentation"><mjx-dstrut type="d" role="presentation"></mjx-dstrut><mjx-mrow data-owns-id="24" aria-level="5" aria-posinset="2" aria-setsize="2" aria-label="Denominator 2 a" aria-braillelabel="⠆⠁" role="treeitem" data-owns="21 23 22"><mjx-mn class="mjx-n" data-owns-id="21" aria-level="6" aria-posinset="1" aria-setsize="3" aria-label="2" aria-braillelabel="⠆" role="treeitem"><mjx-c class="mjx-c32" role="presentation"></mjx-c></mjx-mn><mjx-mo class="mjx-n" data-owns-id="23" aria-level="6" aria-posinset="2" aria-setsize="3" aria-label="times" aria-braillelabel="⠈⠡" role="treeitem"><mjx-c class="mjx-c2062" role="presentation"></mjx-c></mjx-mo><mjx-mi class="mjx-i" data-owns-id="22" aria-level="6" aria-posinset="3" aria-setsize="3" aria-label="a" aria-braillelabel="⠁" role="treeitem"><mjx-c class="mjx-c1D44E TEX-I" role="presentation"></mjx-c></mjx-mi></mjx-mrow></mjx-den></mjx-row></mjx-dtable></mjx-dbox></mjx-frac></mjx-mfrac></mjx-texatom></mjx-mrow><mjx-tstrut role="presentation"></mjx-tstrut></mjx-mtd></mjx-mlabeledtr></mjx-itable></mjx-table><mjx-labels role="presentation"><mjx-itable align="left" style="left: 0px;" role="presentation"><mjx-mtr style="height: 2.338em;" role="presentation"><mjx-mtd id="mjx-eqn:1" data-owns-id="1" aria-level="3" aria-posinset="1" aria-setsize="2" aria-label="1st Column left parenthesis 1 right parenthesis" aria-braillelabel="⠷⠂⠾" role="treeitem" data-owns="0"><mjx-mtext class="mjx-n" data-owns-id="0" aria-level="4" aria-posinset="1" aria-setsize="1" aria-label="left parenthesis 1 right parenthesis" aria-braillelabel="⠷⠂⠾" role="treeitem"><mjx-c class="mjx-c28" role="presentation"></mjx-c><mjx-c class="mjx-c31" role="presentation"></mjx-c><mjx-c class="mjx-c29" role="presentation"></mjx-c></mjx-mtext><mjx-tstrut style="height: 2.338em; vertical-align: -0.696em;" role="presentation"></mjx-tstrut></mjx-mtd></mjx-mtr></mjx-itable></mjx-labels></mjx-mtable></mjx-math></mjx-container>
 
     <h2>A tikz diagram</h2>
     <p>It is also possible to leverage tikz for this purpose, combining special macros with dvisvgm. The following is a simple tree diagram; you can find the TeX source in the repository's docs folder.</p>
-    
-<!-- This file was generated by dvisvgm 2.9.1 -->
-<svg data-treewalker="" id="tikz" version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='93.66677pt' height='98.737617pt' viewBox='76.712329 52.26792 93.66677 98.737617'>
+    <svg width='93.66677pt' height='98.737617pt' viewBox='76.712329 52.26792 93.66677 98.737617'
+  role="img" aria-label='A rooted graph with two children and 4 descendants' data-label='A rooted graph with two children and 4 descendants' data-owns='root' data-owns-id='graph'
+>
 <defs>
 <font id='cmr10' horiz-adv-x='0'>
 <font-face font-family='cmr10' units-per-em='1000' ascent='750' descent='250'/>
@@ -1342,7 +329,7 @@ text.f0 {font-family:cmr10;font-size:9.96264px}
 <g stroke-miterlimit='10' transform='translate(108.349549,59.186422)scale(0.996264,-0.996264)'>
 <g fill='#000' stroke='#000'>
 <g stroke-width='0.4'>
-<g aria-label='A rooted graph with two children and 4 descendants' data-owns='root' data-owns-id='graph'>
+<g>
 <g fill='#ffb3b3'>
 <g fill='#ffb3b3'>
 <path d='M 10.04134 6.40837 L -10.04134 6.40837 C -12.2505 6.40837 -14.04134 4.61754 -14.04134 2.40837 L -14.04134 -2.40837 C -14.04134 -4.61754 -12.2505 -6.40837 -10.04134 -6.40837 L 10.04134 -6.40837 C 12.2505 -6.40837 14.04134 -4.61754 14.04134 -2.40837 L 14.04134 2.40837 C 14.04134 4.61754 12.2505 6.40837 10.04134 6.40837 Z M -14.04134 -6.40837' stroke='none'/>
@@ -1351,7 +338,7 @@ text.f0 {font-family:cmr10;font-size:9.96264px}
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(108.349549,59.186422)scale(-1,-1)'>
 <g fill='#000'>
 <g stroke='none'>
-<g aria-label='root with two children' data-owns='left right' data-owns-id='root'>
+<g data-label='root with two children' data-owns='left right' data-owns-id='root'>
 <text class='f0' x='111.670424' y='59.186422'>ro<tspan x='120.830562'>ot</tspan>
 </text>
 </g>
@@ -1368,7 +355,7 @@ text.f0 {font-family:cmr10;font-size:9.96264px}
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(108.349549,59.186422)scale(-1,-1)'>
 <g fill='#000'>
 <g stroke='none'>
-<g aria-label='left node, leaf' data-owns='' data-owns-id='left'>
+<g data-label='left node, leaf' data-owns-id='left'>
 <text class='f0' x='108.349549' y='59.186422'>left</text>
 </g>
 </g>
@@ -1396,7 +383,7 @@ text.f0 {font-family:cmr10;font-size:9.96264px}
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(108.349549,59.186422)scale(-1,-1)'>
 <g fill='#000'>
 <g stroke='none'>
-<g aria-label='right node, two children' role="tree" aria-level="1" data-owns='child1 child2' data-owns-id='right'>
+<g data-label='right node, two children' data-owns='child1 child2' data-owns-id='right'>
 <text class='f0' x='108.349549' y='59.186422'>righ<tspan x='125.258415'>t</tspan>
 </text>
 </g>
@@ -1423,7 +410,7 @@ text.f0 {font-family:cmr10;font-size:9.96264px}
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(108.349549,59.186422)scale(-1,-1)'>
 <g fill='#000'>
 <g stroke='none'>
-<g aria-label='child 1, leaf' role="treeitem" aria-level="2" data-owns='' data-owns-id='child1'>
+<g data-label='child 1, leaf' data-owns-id='child1'>
 <text class='f0' x='111.670424' y='59.186422'>c<tspan x='115.821527'>hild</tspan>
 <tspan x='135.746853'>1</tspan>
 </text>
@@ -1453,7 +440,7 @@ text.f0 {font-family:cmr10;font-size:9.96264px}
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(108.349549,59.186422)scale(-1,-1)'>
 <g fill='#000'>
 <g stroke='none'>
-<g aria-label='child 2, leaf'  role="treeitem" aria-level="2" data-owns='' data-owns-id='child2'>
+<g data-label='child 2, leaf' data-owns-id='child2'>
 <text class='f0' x='111.670424' y='59.186422'>c<tspan x='115.821527'>hild</tspan>
 <tspan x='135.746853'>2</tspan>
 </text>
@@ -1486,64 +473,6 @@ text.f0 {font-family:cmr10;font-size:9.96264px}
 
     <script type="module" src="example.js"></script>
     <script>
-        const speechObserver = new MutationObserver(function(mutationRecordArray) {
-        if (mutationRecordArray.length < 1) return;
-        const activeTree = mutationRecordArray[0].target;
-        const activeDescendant = activeTree.querySelector('[data-owns-id="'+activeTree.getAttribute('data-activedescendant')+'"]') || activeTree;
-        if (!activeDescendant || activeDescendant !== document.activeElement) {
-          window.speechSynthesis.cancel();
-          return;
-        }
-        if (!activeDescendant.getAttribute('aria-label')) return;
-        if (window.speechSynthesis.speaking) {
-          window.speechSynthesis.cancel();
-        }
-        let ssu = new SpeechSynthesisUtterance(activeDescendant.getAttribute('aria-label'));
-        window.speechSynthesis.speak(ssu);
-      });
-      const speechConnect = () => document.querySelectorAll('[data-treewalker]').forEach(node => speechObserver.observe(node, {subtree: false, attributeFilter: ['data-activedescendant']}));
-
-      document.getElementById('speechSynth').addEventListener('click',  () => {
-        if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
-        if (document.getElementById('speechSynth').checked) {
-        speechConnect(); 
-        return;
-        } 
-        speechObserver.disconnect(); 
-        })
-
-      const subtitle = document.createElement('div');
-      subtitle.setAttribute('aria-hidden', 'true');
-      subtitle.setAttribute('style', 'position: fixed; bottom:0; left: 0; background-color: black; color: white; max-width: 100%');      
-      document.body.appendChild(subtitle);
-
-      const subtitleObserver = new MutationObserver(function(mutationRecordArray) {
-        if (mutationRecordArray.length < 1) return;
-        const activeTree = mutationRecordArray[0].target;
-        const activeDescendant = activeTree.querySelector('[data-owns-id="'+activeTree.getAttribute('data-activedescendant')+'"]') || activeTree;
-        if (!activeDescendant || activeDescendant !== document.activeElement || !activeDescendant.getAttribute('aria-label')) {
-          subtitle.innerHTML  = '';
-          return;
-        }
-        subtitle.innerHTML  = activeDescendant.getAttribute('aria-label');
-        // const activeTree = activeDescendant.closest('[data-treewalker]');
-        // const rect = activeTree.getBoundingClientRect();
-        // subtitle.style.bottom = (window.innerHeight - rect.bottom - subtitle.scrollHeight)+'px';
-        // subtitle.style.left = rect.left+'px';
-        // subtitle.style.width = rect.width+'px';
-        // console.log(rect)
-      });
-
-      const subtitleConnect = () => document.querySelectorAll('[data-treewalker]').forEach(node => subtitleObserver.observe(node, {subtree: false, attributeFilter: ['data-activedescendant']}));
-
-      document.getElementById('subtitle').addEventListener('click',  () => {
-        document.getElementById('subtitle').checked ? subtitleConnect() : subtitleObserver.disconnect();
-      })
-
-      document.addEventListener("visibilitychange", function() {
-        if (document.visibilityState  !== 'visible') window.speechSynthesis.cancel();
-      })
     </script>
   </body>
 </html>
-

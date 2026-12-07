@@ -118,9 +118,9 @@
           (d) => 'node' + (d.children ? ' node--internal' : ' node--leaf')
         )
         .attr('data-owns-id', (d) => d.data.name)
-        .attr('role', 'treeitem')
-        .attr('aria-level', d => ++d.depth)
-        .attr('aria-label', (d) => d.data.name)
+        // .attr('role', 'treeitem')
+        // .attr('aria-level', d => ++d.depth)
+        .attr('data-label', (d) => d.data.name)
         .attr('data-owns', (d) =>
           d.children ? d.children.map((child) => child.data.name).join(' ') : ''
         )
@@ -130,6 +130,7 @@
 
       node
         .append('text')
+        .attr('aria-hidden', 'true')
         .attr('dy', (d) => (d.children ? '-1em' : '0.3em'))
         .attr('x', (d) => (d.children ? d.data.name.length * 3 : 8))
         .style('text-anchor', function (d) {
