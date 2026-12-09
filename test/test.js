@@ -41,6 +41,21 @@ await test('catch errors', async (t) => {
   t.assert.ok(true);
 });
 
+await test('Initialization: bad trees are not initialized', async (t) => {
+  let tabindex = await page.evaluate(() => {
+    return document.querySelector('[aria-label="bad tree"]').getAttribute('tabindex');
+  });
+  t.assert.equal(tabindex, null);
+});
+
+await test('Initialization: tabindex added', async (t) => {
+  let tabindex = await page.evaluate(() => {
+    return document.querySelector('[data-owns]').getAttribute('tabindex');
+  });
+  t.assert.equal(tabindex, "0");
+});
+
+
 await test('Initialization: added rect elements', async (t) => {
   await page.goto('http://localhost:8080/test/');
   let svgString = await page.evaluate(() => {
