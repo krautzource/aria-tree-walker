@@ -8,8 +8,8 @@
 </head>
 
 <body>
-  <svg id="myId" role="img" data-owns="treeitem1 treeitem2" aria-label="test tree 1" data-label="test tree 1" data-owns-id="root"
-    viewbox="0 0 100 100" width="100" height="100">
+  <svg id="myId" role="img" data-owns="treeitem1 treeitem2" aria-label="test tree 1" data-label="test tree 1"
+    data-owns-id="root" viewbox="0 0 100 100" width="100" height="100">
     <g data-owns-id="treeitem1" data-owns="treeitem3" data-label="item 1.1" aria-hidden="true">
       <circle cx="10" cy="10" r="5" />
     </g>
@@ -28,7 +28,8 @@
 
   <svg role="img" data-owns="treeitem1" aria-label="test tree 3" data-label="test tree 3" data-owns-id="root"
     viewbox="0 0 100 100" width="100" height="100">
-    <g id="midId" data-owns-id="treeitem1" data-owns="treeitem2 treeitem3 treeitem4" data-label="level 1" aria-hidden="true">
+    <g id="midId" data-owns-id="treeitem1" data-owns="treeitem2 treeitem3 treeitem4" data-label="level 1"
+      aria-hidden="true">
       <circle cx="15" cy="10" r="5" />
     </g>
     <a href="#" data-owns-id="treeitem3" data-label="leaf 1">
@@ -39,6 +40,7 @@
     </g>
     <g data-owns-id="treeitem4" data-label="leaf 3" aria-hidden="true">
       <circle cx="30" cy="20" r="5" />
+    </g>
   </svg>
 
   <!-- test error catching -->
