@@ -216,9 +216,10 @@ await page.goto('http://localhost:8080/test/');
 await test('link target in tree: activation on visit', async (t) => {
   let [classname, role, tabindex, arialabel] = await page.evaluate(() => {
     const id = 'deepId'; // from html
+    const target = document.querySelector('#' + id);
+    target.setAttribute('tabindex', '-1');
     document.body.insertAdjacentHTML('beforeend', `<a href="#${id}">link</a>`);
     document.body.lastElementChild.click();
-    const target = document.querySelector('#' + id);
     return [target.getAttribute('class'), target.getAttribute('role'), target.getAttribute('tabindex'), target.getAttribute('aria-label')]
   });
   t.assert.equal(classname, 'is-highlight is-activedescendant');
@@ -270,6 +271,7 @@ await test('link target in tree: navigation after activation of target', async (
 await test('link target in tree: activation when descendant is visible moves to descendant', async (t) => {
   let [classname, role, tabindex, arialabel] = await page.evaluate(() => {
     const id = 'midId'; // from html
+    document.querySelector(`#${id}`).setAttribute('tabindex', '-1');
     document.body.insertAdjacentHTML('beforeend', `<a href="#${id}">link</a>`);
     document.body.lastElementChild.click();
     const target = document.querySelector('#deepId'); //NOTE: visible descendant (cf. above)

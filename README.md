@@ -32,9 +32,10 @@ Some rough expectations (see tests and documentation for examples):
 - Interactive elements must be part of the (data-owns) tree structure
   - links (i.e. `<a href="...">`) are supported out of the box
   - other interactive elements should be marked with `data-interactive`
-- elements with IDRefs will receive tabindex='-1' to enable deep linking
 
 The abstract tree and the DOM tree do not have to match but things might go wrong when they deviate too much. E.g. if a node's sibling (or sibling descendant) precedes the node in the DOM, then tabbbing will be confusing.
+
+Deep links can be supported if the integration handles focusability of the target; avoid leaving non-interactive elements permanently focusable - otherwise Presentational Roles Conflict Resolution can interfere.
 
 Avoid complex subtrees inside links (or interactives). Exploring such subtrees in interactives will only work for keyboard navigation.
 
