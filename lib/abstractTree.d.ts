@@ -1,9 +1,9 @@
 /**
  * Extracts the abstract tree from the DOM node (or a descendant) with data-owns.
- * @param {Node} node The target node.
+ * @param {HTMLElement} node The target node.
  * @returns {abstractTree} The abstract tree that stores the relevant (subtree) structure.
  */
-export declare const extractAbstractTree: (node: Node) => abstractTree;
+export declare const extractAbstractTree: (node: HTMLElement) => abstractTree;
 /**
  * The basic tree for the light walker.
  */
