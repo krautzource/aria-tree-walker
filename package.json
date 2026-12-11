@@ -3,19 +3,15 @@
   "type": "module",
   "version": "4.0.0-alpha.1",
   "description": "A lightweight walker for exploring tree-shaped content using ARIA features",
-  "main": "dist/aria-tree-walker.js",
-  "module": "dist/aria-tree-walker.js",
-  "types": "dist/aria-tree-walker.d.ts",
+  "main": "lib/navigator.js",
+  "module": "lib/navigator.js",
+  "types": "lib/navigator.d.ts",
   "files": [
-    "dist/*"
+    "lib/*"
   ],
   "scripts": {
-    "pretest": "npx rollup -c rollup.config.js",
-    "declarations": "npx tsc --declaration --emitDeclarationOnly --allowJs lib/navigator.js && npx tsc --declaration --emitDeclarationOnly --allowJs lib/abstractTree.js && cp lib/navigator.d.ts dist/aria-tree-walker.d.ts",
+    "build": "npx tsc --declaration --emitDeclarationOnly --allowJs lib/navigator.js && npx tsc --declaration --emitDeclarationOnly --allowJs lib/abstractTree.js",
     "test": "node --test ./test/test.js",
-    "build": "npx rollup -c rollup.config.js",
-    "postbuild": "npm run declarations",
-    "predocs": "npm run build && cp ./dist/aria-tree-walker.js ./docs/treewalker.js",
     "docs": "node docs/source/generateDocs.js",
     "release": "commit-and-tag-version"
   },
@@ -40,12 +36,10 @@
   },
   "homepage": "https://github.com/krautzource/aria-tree-walker#readme",
   "devDependencies": {
+    "commit-and-tag-version": "13.5.0",
     "polka": "0.5.2",
     "puppeteer": "25.19.0",
-    "rollup": "4.69.2",
-    "@rollup/plugin-terser": "1.0.2",
     "sirv": "3.0.2",
-    "commit-and-tag-version": "13.5.0",
     "typescript": "7.0.2"
   },
   "allowScripts": {

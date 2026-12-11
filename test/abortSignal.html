@@ -23,7 +23,7 @@
     </span>
 
     <script type="module">
-      import { attachNavigator } from "/dist/aria-tree-walker.js";
+      import { attachNavigator } from "../lib/navigator.js";
       // expose to let test call it
       window.controller = new AbortController();
       attachNavigator(document.querySelector('[role="img"]'), controller.signal);

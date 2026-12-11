@@ -1,4 +1,4 @@
-import { attachNavigator } from './treewalker.js';
+import { attachNavigator } from '../lib/navigator.js';
 
 document.querySelectorAll('[role="img"]').forEach(attachNavigator);
 
