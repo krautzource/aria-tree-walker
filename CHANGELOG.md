@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.0.0-alpha.2](https://github.com/krautzource/aria-tree-walker/compare/v4.0.0-alpha.1...v4.0.0-alpha.2) (2026-12-11)
+
+### ⚠ BREAKING CHANGES
+
+* Removes bundle and makes navigator.js
+  the package entry point.
+
+### Features
+
+* remove bundling ([1097c79](https://github.com/krautzource/aria-tree-walker/commit/1097c79959fcf2b40e567dd9a80f18ad47ef866e)), closes [#73](https://github.com/krautzource/aria-tree-walker/issues/73)
+
+### Bug Fixes
+
+* **navigator.js:** do not set negative tabindex on IDs ([fca1cf4](https://github.com/krautzource/aria-tree-walker/commit/fca1cf42014bf8639d7894161fb6c4e0d3b4dc36)), closes [#72](https://github.com/krautzource/aria-tree-walker/issues/72)
+* **navigator.js:** remove "beforeend" rects ([9a93ed6](https://github.com/krautzource/aria-tree-walker/commit/9a93ed643029cbad965b19762851ca0c6a66bbcc)), closes [#67](https://github.com/krautzource/aria-tree-walker/issues/67)
+* only add tabindex when root node is viable ([ac6e4c3](https://github.com/krautzource/aria-tree-walker/commit/ac6e4c3e3e3cc813196db3ed672938996e278431)), closes [#71](https://github.com/krautzource/aria-tree-walker/issues/71)
+
 ## [4.0.0-alpha.1](https://github.com/krautzource/aria-tree-walker/compare/v4.0.0-alpha.0...v4.0.0-alpha.1) (2026-12-07)
 
 ## [4.0.0-alpha.0](https://github.com/krautzource/aria-tree-walker/compare/v3.4.0...v4.0.0-alpha.0) (2026-12-07)

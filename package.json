@@ -1,7 +1,7 @@
 {
   "name": "@krautzource/aria-tree-walker",
   "type": "module",
-  "version": "4.0.0-alpha.1",
+  "version": "4.0.0-alpha.2",
   "description": "A lightweight walker for exploring tree-shaped content using ARIA features",
   "main": "lib/navigator.js",
   "module": "lib/navigator.js",
